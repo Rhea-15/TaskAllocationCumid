@@ -1,0 +1,11 @@
+{
+  "title": "Cumid-task allocation",
+  "description": "Explore and customize diary covers in an interactive 3D preview, then save favourites and manage a demo cart before choosing your next journal.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

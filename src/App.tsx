@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import DiaryCoverCustomizer, { type CustomDesignPayload } from "./DiaryCoverCustomizer";
+import "./library-shelf.css";
 import {
   ArrowRight,
   Check,
@@ -9,7 +10,6 @@ import {
   Minus,
   Plus,
   RotateCcw,
-  Search,
   ShoppingBag,
   Sparkles,
   Trash2,
@@ -315,7 +315,7 @@ function CoverArtwork({ id, compact = false }: { id: CoverId; compact?: boolean 
     return (
       <div className={`cover-art cover-midnight ${compact ? "compact" : ""}`}>
         <div className="stars" aria-hidden="true">
-          ✦ · ✧　✦　· ✧
+          ✦ · ✧ ✦ · ✧
         </div>
         <div className="midnight-title">
           <small>notes from</small>
@@ -411,7 +411,7 @@ function BackCoverArtwork({ id }: { id: CoverId }) {
   if (id === "floral") {
     return (
       <div className="back-cover back-floral">
-        <div className="back-stars">✦　·　✧</div>
+        <div className="back-stars">✦ · ✧</div>
         <div className="back-bouquet" aria-hidden="true">
           <span>✿</span>
           <span>✿</span>
@@ -430,9 +430,9 @@ function BackCoverArtwork({ id }: { id: CoverId }) {
     return (
       <div className="back-cover back-ribbon">
         <div className="back-bows" aria-hidden="true">
-          ⋈　⋈　⋈
+          ⋈ ⋈ ⋈
           <br />
-          　⋈　⋈
+           ⋈ ⋈
         </div>
         <p>
           tie up your
@@ -448,11 +448,11 @@ function BackCoverArtwork({ id }: { id: CoverId }) {
     return (
       <div className="back-cover back-midnight">
         <div className="back-constellation" aria-hidden="true">
-          ✦ ·　✧
+          ✦ · ✧
           <br />
-          　· ✦　·
+           · ✦ ·
           <br />
-          ✧　· ✦
+          ✧ · ✦
         </div>
         <span className="back-crescent">☾</span>
         <p>
@@ -468,11 +468,11 @@ function BackCoverArtwork({ id }: { id: CoverId }) {
     return (
       <div className="back-cover back-heart">
         <div className="back-heart-field" aria-hidden="true">
-          ♡　♥　♡
+          ♡ ♥ ♡
           <br />
-          ♥　♡　♥
+          ♥ ♡ ♥
           <br />
-          ♡　♥　♡
+          ♡ ♥ ♡
         </div>
         <p>
           notes from
@@ -497,7 +497,7 @@ function BackCoverArtwork({ id }: { id: CoverId }) {
   return (
     <div className={`back-cover back-${id}`}>
       <div className="back-new-mark" aria-hidden="true">
-        ✦　·　♡
+        ✦ · ♡
       </div>
       <p>{backMessage[id]}</p>
     </div>
@@ -505,24 +505,562 @@ function BackCoverArtwork({ id }: { id: CoverId }) {
 }
 
 function SpiralBinding({ compact = false }: { compact?: boolean }) {
-  const ringCount = compact ? 8 : 12;
+  if (compact) {
+    return (
+      <div className="spiral-binding spiral-binding-compact" aria-hidden="true">
+        {Array.from({ length: 8 }).map((_, index) => (
+          <span key={index} className="mini-spiral-loop" />
+        ))}
+      </div>
+    );
+  }
 
   return (
-    <div className={`spiral-binding ${compact ? "spiral-binding-compact" : ""}`} aria-hidden="true">
-      {Array.from({ length: ringCount }).map((_, index) => (
-        <span key={index}>
-          <i />
+    <div className="spiral-binding" aria-hidden="true">
+      {Array.from({ length: 12 }).map((_, index) => (
+        <span key={index} className="spiral-ring-unit">
+          <i className="ring-hoop hoop-l1" />
+          <i className="ring-hoop hoop-l2" />
+          <i className="ring-hoop hoop-r1" />
+          <i className="ring-hoop hoop-r2" />
+          <span className="ring-shadow" />
+          <b className="ring-arc arc-front" />
+          <b className="ring-arc arc-back" />
+          <b className="ring-leg leg-front" />
+          <b className="ring-leg leg-back" />
+          <em className="ring-hole hole-front" />
+          <em className="ring-hole hole-back" />
         </span>
       ))}
     </div>
   );
 }
 
+/* ================= ILLUSTRATED SHELF NOTEBOOK COVERS ================= */
+function ShelfDiaryIllustration({ id }: { id: CoverId }) {
+  switch (id) {
+    case "floral":
+      return (
+        <svg viewBox="0 0 150 204" style={{ width: "100%", height: "100%", display: "block" }}>
+          <defs>
+            <linearGradient id="shelf-g-lav" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#9487cf" />
+              <stop offset="100%" stopColor="#7a6cb8" />
+            </linearGradient>
+          </defs>
+          <rect width="150" height="204" fill="url(#shelf-g-lav)" />
+          <path d="M124 22a6 6 0 1 0 5 9 4.8 4.8 0 1 1-5-9z" fill="#f7cf73" />
+          <circle cx="24" cy="36" r="1.4" fill="#f7cf73" />
+          <circle cx="112" cy="40" r="1.4" fill="#f7cf73" />
+          <path
+            d="M32 23l1.3 3.2 3.2 1.3-3.2 1.3L32 32l-1.3-3.2-3.2-1.3 3.2-1.3z"
+            fill="#f7cf73"
+          />
+          <text
+            x="75"
+            y="60"
+            textAnchor="middle"
+            fill="#fdf9f3"
+            fontFamily="Playfair Display, Georgia, serif"
+            fontWeight="600"
+            fontSize="19"
+          >
+            <tspan x="75" dy="0">
+              good
+            </tspan>
+            <tspan x="75" dy="21">
+              things
+            </tspan>
+            <tspan x="75" dy="21">
+              ahead
+            </tspan>
+          </text>
+          <path
+            d="M22 204c4-24 12-42 20-56M55 204c-2-28 2-46 8-62M92 204c2-24-4-44-10-58M125 204c-5-26-12-42-20-54"
+            stroke="#597865"
+            strokeWidth="2.4"
+            fill="none"
+          />
+          <ellipse
+            cx="32"
+            cy="176"
+            rx="11"
+            ry="5"
+            transform="rotate(-28 32 176)"
+            fill="#668672"
+          />
+          <ellipse
+            cx="116"
+            cy="178"
+            rx="11"
+            ry="5"
+            transform="rotate(28 116 178)"
+            fill="#668672"
+          />
+          <ellipse
+            cx="74"
+            cy="182"
+            rx="12"
+            ry="5"
+            transform="rotate(-15 74 182)"
+            fill="#5c7b68"
+          />
+          {[
+            { cx: 28, cy: 146, r: 16 },
+            { cx: 68, cy: 132, r: 17 },
+            { cx: 114, cy: 144, r: 16 },
+            { cx: 46, cy: 174, r: 16 },
+            { cx: 95, cy: 172, r: 17 },
+            { cx: 18, cy: 188, r: 14 },
+            { cx: 130, cy: 186, r: 14 },
+          ].map((flower, idx) => (
+            <g key={idx} transform={`translate(${flower.cx}, ${flower.cy})`}>
+              {Array.from({ length: 8 }).map((_, p) => (
+                <ellipse
+                  key={p}
+                  cx="0"
+                  cy={-flower.r * 0.56}
+                  rx={flower.r * 0.24}
+                  ry={flower.r * 0.44}
+                  fill="#fbf6ef"
+                  transform={`rotate(${p * 45})`}
+                />
+              ))}
+              <circle r={flower.r * 0.26} fill="#efb856" />
+            </g>
+          ))}
+        </svg>
+      );
+
+    case "midnight":
+      return (
+        <svg viewBox="0 0 150 204" style={{ width: "100%", height: "100%", display: "block" }}>
+          <defs>
+            <linearGradient id="shelf-g-night" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#26202d" />
+              <stop offset="100%" stopColor="#18141e" />
+            </linearGradient>
+          </defs>
+          <rect width="150" height="204" fill="url(#shelf-g-night)" />
+          {[
+            [24, 34, 1.4],
+            [118, 32, 1.5],
+            [128, 66, 1.2],
+            [22, 92, 1.5],
+            [124, 118, 1.5],
+            [30, 148, 1.2],
+            [116, 174, 1.4],
+            [42, 184, 1.2],
+          ].map(([x, y, r], i) => (
+            <circle key={i} cx={x} cy={y} r={r} fill="#edd192" />
+          ))}
+          <path
+            d="M28 48l1.6 4.2 4.2 1.6-4.2 1.6L28 61.6l-1.6-4.2-4.2-1.6 4.2-1.6z"
+            fill="#edd192"
+          />
+          <path
+            d="M116 86l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z"
+            fill="#edd192"
+          />
+          <path d="M68 42a31 31 0 1 0 24 50 24.5 24.5 0 1 1-24-50z" fill="#e5bf77" />
+          <text
+            x="84"
+            y="49"
+            textAnchor="middle"
+            fill="#e8cc92"
+            fontFamily="DM Sans, sans-serif"
+            fontSize="8"
+            letterSpacing="2"
+          >
+            FROM
+          </text>
+          <text
+            x="81"
+            y="77"
+            textAnchor="middle"
+            fill="#f9eed7"
+            fontFamily="Playfair Display, Georgia, serif"
+            fontSize="24"
+            fontWeight="600"
+          >
+            the
+          </text>
+          <text
+            x="75"
+            y="134"
+            textAnchor="middle"
+            fill="#f7ead0"
+            fontFamily="Playfair Display, Georgia, serif"
+            fontStyle="italic"
+            fontSize="24"
+            fontWeight="600"
+          >
+            moon
+          </text>
+          <text
+            x="75"
+            y="156"
+            textAnchor="middle"
+            fill="#e5c88c"
+            fontFamily="Playfair Display, Georgia, serif"
+            fontSize="13.5"
+          >
+            &amp; the stars
+          </text>
+        </svg>
+      );
+
+    case "botanical":
+      return (
+        <svg viewBox="0 0 150 204" style={{ width: "100%", height: "100%", display: "block" }}>
+          <defs>
+            <linearGradient id="shelf-g-sage" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#859e7d" />
+              <stop offset="100%" stopColor="#6b8463" />
+            </linearGradient>
+          </defs>
+          <rect width="150" height="204" fill="url(#shelf-g-sage)" />
+          <g fill="#566f4f" opacity="0.72">
+            <path
+              d="M12 204C22 162 42 132 68 106"
+              stroke="#536b4c"
+              strokeWidth="2"
+              fill="none"
+            />
+            <ellipse cx="26" cy="174" rx="16" ry="7" transform="rotate(-38 26 174)" />
+            <ellipse cx="44" cy="152" rx="17" ry="7" transform="rotate(-32 44 152)" />
+            <ellipse cx="20" cy="146" rx="14" ry="6" transform="rotate(-68 20 146)" />
+            <ellipse cx="60" cy="128" rx="15" ry="6" transform="rotate(-28 60 128)" />
+            <path
+              d="M138 204C128 166 112 140 88 118"
+              stroke="#536b4c"
+              strokeWidth="2"
+              fill="none"
+            />
+            <ellipse cx="122" cy="176" rx="16" ry="7" transform="rotate(36 122 176)" />
+            <ellipse cx="105" cy="154" rx="15" ry="6" transform="rotate(32 105 154)" />
+            <ellipse cx="130" cy="146" rx="14" ry="6" transform="rotate(68 130 146)" />
+          </g>
+          <text
+            x="75"
+            y="58"
+            textAnchor="middle"
+            fill="#eef3e6"
+            fontFamily="DM Sans, sans-serif"
+            fontSize="8.5"
+            fontWeight="600"
+            letterSpacing="1.8"
+          >
+            NOTICE THE
+          </text>
+          <text
+            x="75"
+            y="88"
+            textAnchor="middle"
+            fill="#faf6ed"
+            fontFamily="Playfair Display, Georgia, serif"
+            fontSize="27"
+            fontWeight="600"
+          >
+            <tspan x="75" dy="0">
+              little
+            </tspan>
+            <tspan x="75" dy="27">
+              things
+            </tspan>
+          </text>
+        </svg>
+      );
+
+    case "peach":
+      return (
+        <svg viewBox="0 0 150 204" style={{ width: "100%", height: "100%", display: "block" }}>
+          <rect width="150" height="204" fill="#f4b69d" />
+          <rect x="0" y="0" width="66" height="72" rx="18" fill="#f9cbb8" opacity="0.7" />
+          <rect x="78" y="18" width="72" height="74" rx="22" fill="#eda186" opacity="0.65" />
+          <rect x="10" y="96" width="64" height="82" rx="20" fill="#ea9b80" opacity="0.6" />
+          <rect x="74" y="114" width="76" height="90" rx="24" fill="#f9cebc" opacity="0.65" />
+          <text
+            x="75"
+            y="55"
+            textAnchor="middle"
+            fill="#6e4439"
+            fontFamily="DM Sans, sans-serif"
+            fontSize="8.5"
+            fontWeight="600"
+            letterSpacing="1.5"
+          >
+            <tspan x="75" dy="0">
+              CLOSE YOUR
+            </tspan>
+            <tspan x="75" dy="12">
+              EYES &amp;
+            </tspan>
+          </text>
+          <text
+            x="75"
+            y="102"
+            textAnchor="middle"
+            fill="#fff8f1"
+            fontFamily="Playfair Display, Georgia, serif"
+            fontStyle="italic"
+            fontSize="26"
+            fontWeight="600"
+          >
+            <tspan x="75" dy="0">
+              dream
+            </tspan>
+            <tspan x="75" dy="26">
+              a
+            </tspan>
+            <tspan x="75" dy="26">
+              little
+            </tspan>
+          </text>
+        </svg>
+      );
+
+    case "ribbon":
+      return (
+        <svg viewBox="0 0 150 204" style={{ width: "100%", height: "100%", display: "block" }}>
+          <rect width="150" height="204" fill="#efb4bc" />
+          {[32, 75, 118].map((bx, i) => (
+            <g
+              key={i}
+              transform={`translate(${bx}, 34)`}
+              stroke="#fff7f9"
+              strokeWidth="1.8"
+              fill="none"
+            >
+              <path d="M0 0c-9-7-15-4-15 1s6 8 15 0z" />
+              <path d="M0 0c9-7 15-4 15 1s-6 8-15 0z" />
+              <path d="M-2 2l-5 11M2 2l5 11" />
+            </g>
+          ))}
+          {[32, 118].map((bx, i) => (
+            <g
+              key={i}
+              transform={`translate(${bx}, 182)`}
+              stroke="#fff7f9"
+              strokeWidth="1.6"
+              fill="none"
+            >
+              <path d="M0 0c-8-6-13-3-13 1s5 7 13 0z" />
+              <path d="M0 0c8-6 13-3 13 1s-5 7-13 0z" />
+            </g>
+          ))}
+          <rect x="26" y="64" width="98" height="106" rx="4" fill="#fcf4ec" />
+          <text
+            x="75"
+            y="88"
+            textAnchor="middle"
+            fill="#7a4c62"
+            fontFamily="DM Sans, sans-serif"
+            fontSize="9"
+            fontWeight="600"
+            letterSpacing="1.3"
+          >
+            <tspan x="75" dy="0">
+              LITTLE
+            </tspan>
+            <tspan x="75" dy="12">
+              NOTES &amp;
+            </tspan>
+          </text>
+          <text
+            x="75"
+            y="126"
+            textAnchor="middle"
+            fill="#6c3d55"
+            fontFamily="Playfair Display, Georgia, serif"
+            fontStyle="italic"
+            fontSize="22"
+            fontWeight="600"
+          >
+            <tspan x="75" dy="0">
+              lovely
+            </tspan>
+            <tspan x="75" dy="24">
+              things
+            </tspan>
+          </text>
+        </svg>
+      );
+
+    case "heart":
+      return (
+        <svg viewBox="0 0 150 204" style={{ width: "100%", height: "100%", display: "block" }}>
+          <rect width="150" height="204" fill="#f1b5c0" />
+          {[
+            [24, 34, "#fff6f8"],
+            [56, 26, "#e38c9e"],
+            [94, 26, "#fff6f8"],
+            [126, 36, "#e38c9e"],
+            [20, 74, "#e38c9e"],
+            [130, 78, "#fff6f8"],
+            [18, 126, "#fff6f8"],
+            [132, 130, "#e38c9e"],
+            [24, 176, "#e38c9e"],
+            [126, 176, "#fff6f8"],
+          ].map(([hx, hy, fill], i) => (
+            <path
+              key={i}
+              transform={`translate(${hx}, ${hy}) scale(0.55)`}
+              d="M0 6C-6 0-12-4-12-9a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-6 9-12 15z"
+              fill={fill as string}
+            />
+          ))}
+          <rect x="28" y="46" width="94" height="132" rx="44" fill="#fdf6ef" />
+          <text
+            x="75"
+            y="78"
+            textAnchor="middle"
+            fill="#8b556b"
+            fontFamily="DM Sans, sans-serif"
+            fontSize="8.5"
+            fontWeight="600"
+            letterSpacing="1.3"
+          >
+            <tspan x="75" dy="0">
+              WRITE IT
+            </tspan>
+            <tspan x="75" dy="11">
+              WITH
+            </tspan>
+          </text>
+          <text
+            x="75"
+            y="114"
+            textAnchor="middle"
+            fill="#7b435b"
+            fontFamily="Playfair Display, Georgia, serif"
+            fontStyle="italic"
+            fontSize="22"
+            fontWeight="600"
+          >
+            <tspan x="75" dy="0">
+              all
+            </tspan>
+            <tspan x="75" dy="21">
+              your
+            </tspan>
+            <tspan x="75" dy="21">
+              heart
+            </tspan>
+          </text>
+        </svg>
+      );
+
+    case "minimal":
+      return (
+        <svg viewBox="0 0 150 204" style={{ width: "100%", height: "100%", display: "block" }}>
+          <rect width="150" height="204" fill="#f6ead4" />
+          <line x1="56" y1="44" x2="94" y2="44" stroke="#9e879c" strokeWidth="1.8" />
+          <text
+            x="75"
+            y="68"
+            textAnchor="middle"
+            fill="#4c3e4d"
+            fontFamily="DM Sans, sans-serif"
+            fontSize="8.5"
+            fontWeight="600"
+            letterSpacing="1.6"
+          >
+            BEGIN WITH
+          </text>
+          <text
+            x="75"
+            y="102"
+            textAnchor="middle"
+            fill="#2d232e"
+            fontFamily="Playfair Display, Georgia, serif"
+            fontStyle="italic"
+            fontSize="25"
+            fontWeight="600"
+          >
+            <tspan x="75" dy="0">
+              a
+            </tspan>
+            <tspan x="75" dy="27">
+              blank
+            </tspan>
+            <tspan x="75" dy="27">
+              page”
+            </tspan>
+          </text>
+        </svg>
+      );
+
+    case "doodle":
+    default:
+      return (
+        <svg viewBox="0 0 150 204" style={{ width: "100%", height: "100%", display: "block" }}>
+          <defs>
+            <linearGradient id="shelf-g-magic" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#9487cf" />
+              <stop offset="100%" stopColor="#7c6ec0" />
+            </linearGradient>
+          </defs>
+          <rect width="150" height="204" fill="url(#shelf-g-magic)" />
+          <path d="M122 36l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#fff9f0" />
+          <path d="M28 164l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f8d486" />
+          <path
+            transform="translate(24, 62) scale(0.75)"
+            d="M0 6C-6 0-12-4-12-9a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-6 9-12 15z"
+            fill="none"
+            stroke="#fff7f9"
+            strokeWidth="1.8"
+          />
+          <text
+            x="75"
+            y="64"
+            textAnchor="middle"
+            fill="#fcf6eb"
+            fontFamily="DM Sans, sans-serif"
+            fontSize="9"
+            fontWeight="600"
+            letterSpacing="1.6"
+          >
+            GO AHEAD
+          </text>
+          <rect x="26" y="76" width="98" height="106" rx="49" fill="#f7e4bc" />
+          <text
+            x="75"
+            y="108"
+            textAnchor="middle"
+            fill="#56377b"
+            fontFamily="Playfair Display, Georgia, serif"
+            fontStyle="italic"
+            fontSize="23"
+            fontWeight="700"
+          >
+            <tspan x="75" dy="0">
+              create
+            </tspan>
+            <tspan x="75" dy="23">
+              your
+            </tspan>
+            <tspan x="75" dy="23">
+              magic
+            </tspan>
+          </text>
+        </svg>
+      );
+  }
+}
+
 function MiniBook({ id }: { id: CoverId }) {
   return (
     <div className="mini-book" aria-hidden="true">
       <div className="mini-pages" />
-      <CoverArtwork id={id} compact />
+      <div className="mini-cover-frame">
+        <div className="mini-punch-holes">
+          {Array.from({ length: 8 }).map((_, index) => (
+            <span key={index} />
+          ))}
+        </div>
+        <ShelfDiaryIllustration id={id} />
+      </div>
       <SpiralBinding compact />
     </div>
   );
@@ -530,14 +1068,291 @@ function MiniBook({ id }: { id: CoverId }) {
 
 function ShelfBook({ id }: { id: CoverId }) {
   return (
-    <div className="shelf-book-model" aria-hidden="true">
-      <div className="shelf-book-spine" />
-      <div className="shelf-book-pages" />
-      <div className="shelf-book-front">
-        <CoverArtwork id={id} />
+    <div className="library-book-perspective" aria-hidden="true">
+      <div className="library-book-3d">
+        <div className="library-spiral-row">
+          {Array.from({ length: 8 }).map((_, idx) => (
+            <span key={idx} className="library-spiral-loop" />
+          ))}
+        </div>
+        <div className="library-book-volume">
+          <div className="library-book-cover">
+            <div className="library-punch-holes">
+              {Array.from({ length: 8 }).map((_, idx) => (
+                <span key={idx} />
+              ))}
+            </div>
+            <ShelfDiaryIllustration id={id} />
+          </div>
+          <div className="library-pages-edge" />
+          <div className="library-back-board" />
+        </div>
       </div>
-      <SpiralBinding compact />
+      <div className="library-shelf-contact-shadow" />
     </div>
+  );
+}
+
+/* ================= DECORATIVE SHELF PROPS ================= */
+function HangingPothosPlant() {
+  return (
+    <svg viewBox="0 0 180 370" className="library-hanging-plant" aria-hidden="true">
+      <path d="M52 72h68l-7 48a10 10 0 0 1-10 8H69a10 10 0 0 1-10-8z" fill="#e7c6c2" />
+      <rect x="48" y="65" width="76" height="10" rx="5" fill="#f0d3cf" />
+      {[
+        [52, 58, -28, "#5d7f3e"],
+        [72, 46, -12, "#6f924b"],
+        [94, 48, 16, "#557638"],
+        [114, 60, 32, "#6c8f49"],
+        [36, 72, -45, "#688b46"],
+        [128, 76, 42, "#597a3b"],
+        [84, 62, 4, "#7b9e55"],
+      ].map(([cx, cy, rot, fill], idx) => (
+        <ellipse
+          key={idx}
+          cx={cx as number}
+          cy={cy as number}
+          rx="18"
+          ry="11"
+          transform={`rotate(${rot} ${cx} ${cy})`}
+          fill={fill as string}
+        />
+      ))}
+      <path
+        d="M54 78C38 140 44 218 68 345"
+        stroke="#5b7a3d"
+        strokeWidth="2.4"
+        fill="none"
+      />
+      <path
+        d="M112 80C124 148 118 228 96 318"
+        stroke="#5b7a3d"
+        strokeWidth="2.4"
+        fill="none"
+      />
+      {[
+        [42, 118, -32, "#6d904a"],
+        [38, 162, -24, "#597a3b"],
+        [44, 212, -18, "#73964f"],
+        [52, 265, -22, "#5e7f3f"],
+        [62, 318, -14, "#6f924b"],
+        [120, 122, 28, "#638543"],
+        [122, 174, 22, "#759851"],
+        [114, 228, 18, "#597a3b"],
+        [104, 282, 24, "#6d904a"],
+      ].map(([cx, cy, rot, fill], idx) => (
+        <ellipse
+          key={idx}
+          cx={cx as number}
+          cy={cy as number}
+          rx="13"
+          ry="8"
+          transform={`rotate(${rot} ${cx} ${cy})`}
+          fill={fill as string}
+        />
+      ))}
+    </svg>
+  );
+}
+
+function WhiteCatFigurine() {
+  return (
+    <svg viewBox="0 0 110 140" style={{ width: 96, height: 126 }} aria-hidden="true">
+      <path
+        d="M66 10l2.5 6 6.5 1-4.8 4.4 1.2 6.4L66 24.7l-5.4 3.1 1.2-6.4-4.8-4.4 6.5-1z"
+        fill="none"
+        stroke="#ebb156"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M76 124c16 0 22-12 16-22-4-7-12-3-10 4"
+        fill="none"
+        stroke="#f4ece8"
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M32 132c0-24 7-44 22-44s22 20 22 44z"
+        fill="#fbf6f3"
+        stroke="#e6d7d4"
+        strokeWidth="1.5"
+      />
+      <path d="M33 66l4-20 14 13z" fill="#fbf6f3" stroke="#e6d7d4" strokeWidth="1.5" />
+      <path d="M75 66l-4-20-14 13z" fill="#fbf6f3" stroke="#e6d7d4" strokeWidth="1.5" />
+      <path d="M36 63l2.5-12 9 8z" fill="#f3c5cc" />
+      <path d="M72 63l-2.5-12-9 8z" fill="#f3c5cc" />
+      <ellipse
+        cx="54"
+        cy="72"
+        rx="23"
+        ry="19"
+        fill="#fcf8f5"
+        stroke="#e6d7d4"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M41 71c2-3 6-3 8 0M59 71c2-3 6-3 8 0"
+        stroke="#5c4756"
+        strokeWidth="1.8"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <circle cx="54" cy="76" r="2" fill="#e69aa8" />
+      <path
+        d="M51 79c1.5 2 4.5 2 6 0"
+        stroke="#5c4756"
+        strokeWidth="1.4"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <g transform="translate(54, 92)">
+        <path d="M0 0l-11-6v12z" fill="#9c77cb" />
+        <path d="M0 0l11-6v12z" fill="#9c77cb" />
+        <circle r="3.2" fill="#7d56b0" />
+      </g>
+    </svg>
+  );
+}
+
+function VaseOnBooksProp() {
+  return (
+    <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <svg
+        viewBox="0 0 24 24"
+        style={{
+          width: 20,
+          height: 20,
+          position: "absolute",
+          left: -18,
+          top: 56,
+          color: "#7b4ea3",
+        }}
+        aria-hidden="true"
+      >
+        <path
+          d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        />
+      </svg>
+      <svg viewBox="0 0 150 175" style={{ width: 144, height: 168 }} aria-hidden="true">
+        <g stroke="#7d8f69" strokeWidth="1.4" fill="none">
+          <path d="M75 88L54 32M75 88L68 24M75 88L84 26M75 88L98 36M75 88L46 46M75 88L104 48" />
+        </g>
+        {[
+          [54, 32],
+          [68, 24],
+          [84, 26],
+          [98, 36],
+          [46, 46],
+          [104, 48],
+          [61, 39],
+          [76, 35],
+          [90, 42],
+          [52, 56],
+          [96, 56],
+        ].map(([fx, fy], i) => (
+          <g key={i} transform={`translate(${fx}, ${fy})`}>
+            <circle r="5" fill="#fbf2e6" />
+            <circle r="2" fill="#e5b869" />
+          </g>
+        ))}
+        <rect
+          x="52"
+          y="74"
+          width="46"
+          height="58"
+          rx="12"
+          fill="rgba(255, 252, 248, 0.58)"
+          stroke="#d2c3c8"
+          strokeWidth="1.6"
+        />
+        <rect
+          x="58"
+          y="68"
+          width="34"
+          height="7"
+          rx="3"
+          fill="rgba(255,255,255,0.72)"
+          stroke="#d2c3c8"
+        />
+        <rect x="26" y="132" width="98" height="16" rx="4" fill="#efd2d2" stroke="#d9b4b6" />
+        <rect x="30" y="135" width="90" height="10" rx="2" fill="#faf1ea" />
+        <rect x="12" y="148" width="126" height="22" rx="5" fill="#c7b2e2" stroke="#ab92cc" />
+        <text
+          x="75"
+          y="163"
+          textAnchor="middle"
+          fill="#4a3166"
+          fontFamily="DM Sans, sans-serif"
+          fontSize="10.5"
+          fontWeight="600"
+        >
+          You Got This ♡
+        </text>
+      </svg>
+    </div>
+  );
+}
+
+function PenCupOnBooksProp() {
+  return (
+    <svg viewBox="0 0 140 165" style={{ width: 132, height: 156 }} aria-hidden="true">
+      <rect x="52" y="26" width="8" height="52" rx="3" transform="rotate(-14 52 26)" fill="#9b78cb" />
+      <rect x="67" y="22" width="9" height="54" rx="3" transform="rotate(-2 67 22)" fill="#7d64b8" />
+      <rect x="83" y="25" width="8" height="52" rx="3" transform="rotate(13 83 25)" fill="#ebb5c2" />
+      <rect
+        x="44"
+        y="64"
+        width="52"
+        height="62"
+        rx="8"
+        fill="#f7e7df"
+        stroke="#e2cbc4"
+        strokeWidth="1.5"
+      />
+      <g transform="translate(70, 94)">
+        <path d="M0 0l-11-6v12z" fill="#9c77cb" />
+        <path d="M0 0l11-6v12z" fill="#9c77cb" />
+        <circle r="3" fill="#7c56af" />
+      </g>
+      <rect x="22" y="126" width="96" height="15" rx="4" fill="#ecd0d1" stroke="#d5b2b5" />
+      <rect x="26" y="129" width="88" height="9" rx="2" fill="#fbf3ec" />
+      <rect x="10" y="141" width="120" height="19" rx="5" fill="#c7b2e2" stroke="#ab92cc" />
+      <rect x="15" y="145" width="110" height="11" rx="3" fill="#f8efe7" />
+    </svg>
+  );
+}
+
+function MushroomLampProp() {
+  return (
+    <svg viewBox="0 0 155 175" style={{ width: 148, height: 168 }} aria-hidden="true">
+      <g transform="translate(26, 154)">
+        <path d="M0 0c-9-7-15-3-14 2s7 7 14-2z" fill="#ebd2cf" stroke="#cfb0ad" />
+        <path d="M0 0c9-7 15-3 14 2s-7 7-14-2z" fill="#ebd2cf" stroke="#cfb0ad" />
+        <path d="M-2 2l-6 12M2 2l6 12" stroke="#d7b8b5" strokeWidth="2.5" strokeLinecap="round" />
+      </g>
+      <path
+        d="M36 92c0-32 20-52 46-52s46 20 46 52c0 8-14 12-46 12s-46-4-46-12z"
+        fill="#fff2e6"
+        stroke="#e8cfc6"
+        strokeWidth="1.5"
+      />
+      <ellipse cx="82" cy="96" rx="36" ry="7" fill="#ffe1b5" />
+      <path
+        d="M71 98h22l7 58c1 7-6 12-18 12s-19-5-18-12z"
+        fill="#f0d5cf"
+        stroke="#d8b8b2"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M126 146l3.5 7.5 8 1.2-5.8 5.6 1.4 8-7.1-3.8-7.1 3.8 1.4-8-5.8-5.6 8-1.2z"
+        fill="#f1ccd4"
+        stroke="#d9aeb8"
+        strokeWidth="1.2"
+      />
+    </svg>
   );
 }
 
@@ -569,32 +1384,28 @@ function DiaryLibrary({
   const firstRow = visibleCovers.filter((_, index) => index % 2 === 0);
   const secondRow = visibleCovers.filter((_, index) => index % 2 === 1);
 
-  const renderDiary = (cover: Cover, index: number) => {
+  const renderDiary = (cover: Cover) => {
     const liked = wishlist.includes(cover.id);
     return (
-      <div className={`library-diary-wrap diary-position-${index % 4}`} key={cover.id}>
+      <div className="library-diary-slot" key={cover.id}>
         <button
-          className={`library-diary ${transitioningId === cover.id ? "is-selected" : ""}`}
+          type="button"
+          className={`library-diary-card ${transitioningId === cover.id ? "is-selected" : ""}`}
           onClick={() => onExplore(cover.id)}
           aria-label={`Explore ${cover.name}, ${cover.shortName}`}
         >
           <ShelfBook id={cover.id} />
-          <span className="library-diary-label">
-            <b>{cover.name}</b>
-            <small>
-              Explore Diary <ArrowRight size={11} />
-            </small>
-          </span>
         </button>
         <button
-          className={`library-wish ${liked ? "active" : ""}`}
+          type="button"
+          className={`library-wish-btn ${liked ? "active" : ""}`}
           onClick={() => onWishlist(cover.id)}
           aria-label={
             liked ? `Remove ${cover.name} from wishlist` : `Save ${cover.name} to wishlist`
           }
           aria-pressed={liked}
         >
-          <Heart size={14} fill={liked ? "currentColor" : "none"} />
+          <Heart size={13} fill={liked ? "currentColor" : "none"} />
         </button>
       </div>
     );
@@ -606,84 +1417,183 @@ function DiaryLibrary({
       id="diary-library"
       aria-label="The cumid diary library"
     >
-      <div className="library-intro">
-        <div className="library-heading">
-          <p>DIARY LIBRARY</p>
-          <h1>
-            Every diary has a story. <em>is on this shelf.</em>
-          </h1>
-          <span>Pick your Vibe</span>
-        </div>
-      </div>
-
-      <div className="library-filters" aria-label="Filter diary collection">
-        {categories.map((item) => (
-          <button
-            key={item}
-            className={category === item ? "active" : ""}
-            onClick={() => setCategory(item)}
-            aria-pressed={category === item}
+      {/* Wavy Pastel Layered Background & Sparkles */}
+      <svg
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="none"
+        className="library-scene-waves"
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern
+            id="library-pastel-checks"
+            width="44"
+            height="44"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(24)"
           >
-            {item}
-          </button>
-        ))}
-      </div>
+            <rect width="22" height="22" fill="#f9ece3" opacity="0.55" />
+            <rect x="22" y="22" width="22" height="22" fill="#f9ece3" opacity="0.55" />
+          </pattern>
+        </defs>
+        <path
+          d="M0 0h1440v210c-220 70-430-45-710 15S220 270 0 215z"
+          fill="#f8eff7"
+        />
+        <path
+          d="M0 190c260 65 480-40 760 25s460 35 680-25v340H0z"
+          fill="#eedef3"
+          opacity="0.78"
+        />
+        <rect x="0" y="540" width="240" height="240" fill="url(#library-pastel-checks)" />
+        <rect x="1160" y="640" width="280" height="260" fill="url(#library-pastel-checks)" />
+        <path
+          d="M0 675c240-55 470 45 760-15s450-45 680 20v220H0z"
+          fill="#dcc1ed"
+          opacity="0.72"
+        />
+        <path
+          d="M0 785c310-40 610 55 960 10s340-35 480 0v105H0z"
+          fill="#f6ebf7"
+          opacity="0.82"
+        />
+        <path
+          d="M1072 96l4.2 10.5 11.2 1.2-8.5 7.4 2.5 11-9.4-5.8-9.4 5.8 2.5-11-8.5-7.4 11.2-1.2z"
+          fill="#f6be62"
+        />
+        <path
+          d="M258 338l2.5 6 6.5.8-4.8 4.4 1.4 6.4-5.6-3.4-5.6 3.4 1.4-6.4-4.8-4.4 6.5-.8z"
+          fill="#f6be62"
+        />
+        <path
+          d="M1140 775l3 7.2 7.8.9-5.8 5.2 1.7 7.6-6.7-4-6.7 4 1.7-7.6-5.8-5.2 7.8-.9z"
+          fill="#f6be62"
+        />
+        <path
+          d="M28 605l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z"
+          fill="#f6be62"
+        />
+        <path
+          d="M1402 420l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"
+          fill="#ffffff"
+          opacity="0.9"
+        />
+        <path
+          d="M22 455l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z"
+          fill="#ffffff"
+          opacity="0.85"
+        />
+      </svg>
 
-      <div className="bookshelf-room" id="library-shelves">
-        <div className="ambient-orb orb-lilac" />
-        <div className="ambient-orb orb-blush" />
-        <div className="bookshelf-arch">
-          <div className="shelf-note" aria-hidden="true">
-            <i />
-            <span>good vibes only</span>
-            <b>♡</b>
-          </div>
-          <div className="shelf-sparkles" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="shelf-row shelf-row-top">
-            <div className="shelf-decoration ceramic-vase" aria-hidden="true">
-              <i />
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className="shelf-books">{firstRow.map(renderDiary)}</div>
-            <div className="shelf-decoration shelf-companion" aria-hidden="true">
-              <div className="shelf-cat">
-                <i />
-                <span />
-              </div>
-              <b />
-              <b />
-            </div>
-          </div>
-          <div className="shelf-row shelf-row-bottom">
-            <div className="shelf-decoration plant-pot" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <span className="camera-object">
-                <b />
-              </span>
-            </div>
-            <div className="shelf-books">{secondRow.map(renderDiary)}</div>
-            <div className="shelf-decoration pencil-cup" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
+      {/* Header & Vibe Filter Pills */}
+      <div className="library-hero-header">
+        <div>
+          <h2 className="library-title-row">
+            <span>Pick your</span>
+            <span className="library-title-vibe">
+              Vibe
+              <svg viewBox="0 0 36 34" className="library-vibe-burst" aria-hidden="true">
+                <path
+                  d="M6 12L15 4M12 19L27 12M15 26L29 25"
+                  stroke="#6f439e"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </h2>
+
+          <div className="library-filter-bar" role="tablist" aria-label="Filter diary collection">
+            {categories.map((item) => (
+              <button
+                key={item}
+                type="button"
+                role="tab"
+                className={`library-vibe-pill ${category === item ? "active" : ""}`}
+                onClick={() => setCategory(item)}
+                aria-selected={category === item}
+              >
+                {item}
+              </button>
+            ))}
           </div>
         </div>
       </div>
 
-      <p className="library-footnote">
-        <span>01</span> Choose a cover that feels like you <i /> Explore every detail in 3D
-      </p>
+      {/* Arched Wooden Bookshelf */}
+      <div className="library-shelf-stage" id="library-shelves">
+        <div className="library-arched-cabinet">
+          <HangingPothosPlant />
+
+          <div className="library-arched-inner">
+            <div className="library-lamp-glow" aria-hidden="true" />
+
+            {/* Top Shelf */}
+            <div className="library-shelf-tier">
+              <div className="library-prop-left">
+                <WhiteCatFigurine />
+              </div>
+
+              <div className="library-books-row">{firstRow.map(renderDiary)}</div>
+
+              <div className="library-prop-right">
+                <VaseOnBooksProp />
+              </div>
+            </div>
+
+            {/* Middle Horizontal Plank */}
+            <div className="library-wood-plank" aria-hidden="true" />
+
+            {/* Bottom Shelf */}
+            <div className="library-shelf-tier bottom-tier">
+              <div className="library-prop-left">
+                <PenCupOnBooksProp />
+              </div>
+
+              <div className="library-books-row">{secondRow.map(renderDiary)}</div>
+
+              <div className="library-prop-right">
+                <MushroomLampProp />
+              </div>
+            </div>
+          </div>
+
+          {/* Protruding Bottom Wooden Base */}
+          <div className="library-wood-plank bottom-base" aria-hidden="true" />
+        </div>
+      </div>
+
+      {/* Bottom-Right Pastel Satin Bow */}
+      <svg viewBox="0 0 180 120" className="library-corner-bow" aria-hidden="true">
+        <path
+          d="M95 58C64 26 22 36 28 66c5 24 44 14 67-8z"
+          fill="#c39ae7"
+          stroke="#9d6ec9"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M95 58c34-28 74-14 66 16-6 22-44 10-66-16z"
+          fill="#b88ce0"
+          stroke="#9d6ec9"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M88 64L52 118h24l18-48M100 64l34 54h24l-44-54"
+          fill="#b88ce0"
+          stroke="#9d6ec9"
+          strokeWidth="1.5"
+        />
+        <rect
+          x="86"
+          y="48"
+          width="18"
+          height="20"
+          rx="6"
+          fill="#a978d6"
+          stroke="#8c5cb8"
+          strokeWidth="1.5"
+        />
+      </svg>
 
       {transitioningId && (
         <div className="library-transition-book" aria-hidden="true">
@@ -728,6 +1638,182 @@ function Toast({
   );
 }
 
+function MoonlitCatScene() {
+  return (
+    <svg
+      viewBox="0 0 420 430"
+      className="vibe-scene-illustration"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="vibe-window-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#463263" />
+          <stop offset="55%" stopColor="#775894" />
+          <stop offset="100%" stopColor="#cca1be" />
+        </linearGradient>
+        <linearGradient id="vibe-table-wash" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="rgba(164, 130, 194, 0.55)" />
+          <stop offset="100%" stopColor="rgba(164, 130, 194, 0)" />
+        </linearGradient>
+      </defs>
+
+      {/* Soft lavender tabletop wash */}
+      <ellipse cx="145" cy="365" rx="220" ry="52" fill="url(#vibe-table-wash)" />
+
+      {/* Arched Twilight Window */}
+      <path
+        d="M22 336V138C22 86 62 46 110 46s88 40 88 92v198H22z"
+        fill="url(#vibe-window-sky)"
+        stroke="#6c5188"
+        strokeWidth="4"
+      />
+      {/* Window inner rim */}
+      <path
+        d="M30 332V140c0-47 36-84 80-84s80 37 80 84v192"
+        fill="none"
+        stroke="rgba(255, 240, 250, 0.35)"
+        strokeWidth="2"
+      />
+      {/* Stars & glowing crescent moon inside window */}
+      <circle cx="58" cy="112" r="1.4" fill="#fff3d6" opacity="0.85" />
+      <circle cx="156" cy="96" r="1.6" fill="#fff3d6" opacity="0.9" />
+      <circle cx="142" cy="148" r="1.3" fill="#fff3d6" opacity="0.8" />
+      <circle cx="66" cy="176" r="1.2" fill="#fff3d6" opacity="0.7" />
+      <path
+        d="M114 88a22 22 0 1 0 18 35 17.5 17.5 0 1 1-18-35z"
+        fill="#fff2d2"
+      />
+      {/* Window Mullions (crossbars) */}
+      <line x1="110" y1="48" x2="110" y2="334" stroke="#5d4477" strokeWidth="3.5" />
+      <line x1="24" y1="158" x2="196" y2="158" stroke="#5d4477" strokeWidth="3.5" />
+      <line x1="24" y1="246" x2="196" y2="246" stroke="#5d4477" strokeWidth="3.5" />
+      {/* Windowsill ledge */}
+      <rect x="14" y="332" width="194" height="10" rx="4" fill="#8b6ca8" />
+
+      {/* Leafy Plant in Glass Jar on Left */}
+      <g>
+        <path
+          d="M44 282C38 242 32 206 24 176M46 282C48 238 56 202 68 174M45 282C44 248 44 218 46 186"
+          stroke="#593f73"
+          strokeWidth="2.2"
+          fill="none"
+        />
+        {[
+          [26, 188, -35],
+          [34, 214, -28],
+          [38, 244, -22],
+          [64, 188, 32],
+          [56, 216, 26],
+          [52, 246, 20],
+          [46, 174, 0],
+        ].map(([lx, ly, rot], idx) => (
+          <ellipse
+            key={idx}
+            cx={lx}
+            cy={ly}
+            rx="11"
+            ry="5.5"
+            transform={`rotate(${rot} ${lx} ${ly})`}
+            fill="#664b82"
+          />
+        ))}
+        {/* Glass jar */}
+        <rect
+          x="30"
+          y="280"
+          width="32"
+          height="52"
+          rx="8"
+          fill="rgba(255, 244, 252, 0.35)"
+          stroke="rgba(255, 255, 255, 0.65)"
+          strokeWidth="1.5"
+        />
+        {/* Warm tiny tea light glow */}
+        <circle cx="80" cy="318" r="14" fill="rgba(255, 226, 176, 0.45)" />
+        <rect x="74" y="320" width="12" height="12" rx="3" fill="rgba(255, 244, 224, 0.7)" />
+      </g>
+
+      {/* Stack of 3 Vintage Hardcover Books */}
+      <g>
+        {/* Bottom book (muted periwinkle/slate) */}
+        <rect x="86" y="328" width="188" height="24" rx="6" fill="#7c6e9c" stroke="#534572" strokeWidth="1.6" />
+        <rect x="94" y="332" width="174" height="16" rx="3" fill="#f3e2cf" />
+        <line x1="98" y1="337" x2="262" y2="337" stroke="#d8c1aa" strokeWidth="1.2" />
+        <line x1="98" y1="343" x2="262" y2="343" stroke="#d8c1aa" strokeWidth="1.2" />
+
+        {/* Middle book (dusty rose/plum) */}
+        <rect x="96" y="304" width="176" height="24" rx="6" fill="#b4869e" stroke="#6f4a66" strokeWidth="1.6" />
+        <rect x="104" y="308" width="162" height="16" rx="3" fill="#f7e8d8" />
+        <line x1="108" y1="313" x2="260" y2="313" stroke="#dec7b2" strokeWidth="1.2" />
+        <line x1="108" y1="319" x2="260" y2="319" stroke="#dec7b2" strokeWidth="1.2" />
+
+        {/* Top book (warm sand/peach) */}
+        <rect x="92" y="280" width="182" height="24" rx="6" fill="#ddb498" stroke="#7d584e" strokeWidth="1.6" />
+        <rect x="100" y="284" width="168" height="16" rx="3" fill="#fbf0e3" />
+        <line x1="104" y1="289" x2="262" y2="289" stroke="#e2ccb8" strokeWidth="1.2" />
+        <line x1="104" y1="295" x2="262" y2="295" stroke="#e2ccb8" strokeWidth="1.2" />
+      </g>
+
+      {/* Cute Black Cat Lounging on the Books */}
+      <g>
+        {/* Curled tail */}
+        <path
+          d="M238 274c18 2 28 12 24 22-3 8-14 6-14-1"
+          fill="none"
+          stroke="#271e32"
+          strokeWidth="8.5"
+          strokeLinecap="round"
+        />
+        {/* Cat body */}
+        <path
+          d="M148 280c0-26 16-44 42-44s46 18 46 44z"
+          fill="#2a2036"
+          stroke="#1d1526"
+          strokeWidth="1.6"
+        />
+        {/* Left & Right Ears */}
+        <path d="M150 226l5-24 19 16z" fill="#2a2036" stroke="#1d1526" strokeWidth="1.5" />
+        <path d="M208 226l-5-24-19 16z" fill="#2a2036" stroke="#1d1526" strokeWidth="1.5" />
+        <path d="M154 223l3-14 11 10z" fill="#5e466e" />
+        <path d="M204 223l-3-14-11 10z" fill="#5e466e" />
+        {/* Cat Head */}
+        <ellipse
+          cx="179"
+          cy="236"
+          rx="31"
+          ry="24"
+          fill="#2d233a"
+          stroke="#1d1526"
+          strokeWidth="1.6"
+        />
+        {/* Golden Eyes */}
+        <ellipse cx="167" cy="235" rx="4.5" ry="3.4" fill="#ecc26b" />
+        <ellipse cx="191" cy="235" rx="4.5" ry="3.4" fill="#ecc26b" />
+        <circle cx="167.5" cy="235" r="1.8" fill="#1d1526" />
+        <circle cx="191.5" cy="235" r="1.8" fill="#1d1526" />
+        {/* Nose & Whiskers */}
+        <polygon points="179,242 176.5,239.5 181.5,239.5" fill="#d98c9e" />
+        <path
+          d="M174 244c2 2 3.5 2 5 0 1.5 2 3 2 5 0"
+          fill="none"
+          stroke="#8c759e"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M152 237l-12-2M152 241l-12 2M206 237l12-2M206 241l12 2"
+          stroke="#6a547d"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+        {/* Tucked front paws */}
+        <ellipse cx="162" cy="279" rx="11" ry="5.5" fill="#352a44" stroke="#1d1526" strokeWidth="1.3" />
+        <ellipse cx="186" cy="279" rx="11" ry="5.5" fill="#352a44" stroke="#1d1526" strokeWidth="1.3" />
+      </g>
+    </svg>
+  );
+}
+
 function DiaryVibeQuiz({
   onPreview,
   onAddToCart,
@@ -737,7 +1823,7 @@ function DiaryVibeQuiz({
   onAddToCart: (id: CoverId) => void;
   addingCover: CoverId | null;
 }) {
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(true);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Array<number | null>>(
     Array(quizQuestions.length).fill(null),
@@ -745,6 +1831,7 @@ function DiaryVibeQuiz({
   const [complete, setComplete] = useState(false);
   const result = getQuizResult(answers);
   const product = covers.find((cover) => cover.id === result.coverId)!;
+  const progressPercent = Math.round(((step + 1) / quizQuestions.length) * 100);
 
   const startQuiz = () => {
     setStarted(true);
@@ -774,68 +1861,105 @@ function DiaryVibeQuiz({
 
   return (
     <section className="vibe-section" id="vibe-quiz">
-      <div className="vibe-shell">
+      <div className="vibe-dream-card">
+        {/* Soft Watercolor Atmospheric Glows */}
+        <div className="vibe-watercolor-glow" aria-hidden="true" />
+
+        {/* Left Moonlit Window & Black Cat on Books Illustration */}
+        <MoonlitCatScene />
+
+        {/* Right Lavender Foliage Silhouette */}
+        <svg
+          viewBox="0 0 180 280"
+          className="vibe-right-foliage"
+          aria-hidden="true"
+        >
+          <path
+            d="M135 280C125 205 138 130 165 45M155 280C155 215 165 155 178 95"
+            stroke="#8e6fa6"
+            strokeWidth="2.5"
+            fill="none"
+          />
+          {[
+            [148, 82, 28],
+            [134, 114, -26],
+            [158, 128, 34],
+            [128, 156, -32],
+            [154, 174, 26],
+            [122, 202, -28],
+            [148, 224, 30],
+            [168, 198, 38],
+          ].map(([fx, fy, rot], idx) => (
+            <ellipse
+              key={idx}
+              cx={fx}
+              cy={fy}
+              rx="18"
+              ry="7.5"
+              transform={`rotate(${rot} ${fx} ${fy})`}
+              fill="#9878b0"
+            />
+          ))}
+        </svg>
+
         {!started ? (
-          <div className="vibe-intro">
-            <div className="vibe-orbit vibe-orbit-one" aria-hidden="true">
-              ✦
-            </div>
-            <div className="vibe-orbit vibe-orbit-two" aria-hidden="true">
-              ♡
-            </div>
-            <p className="eyebrow">Find Your Diary Vibe</p>
-            <h2>
+          <div className="vibe-dream-body">
+            <h2 className="vibe-question-heading">
               What does your
               <br />
-              <em>current vibe</em> look like?
+              current mood look like?
+              <svg viewBox="0 0 220 16" className="vibe-sketch-underline" aria-hidden="true">
+                <path
+                  d="M8 7C65 3 155 3 212 8M24 12C82 9 148 9 196 13"
+                  stroke="#492d63"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+              </svg>
             </h2>
-            <p>A little quiz, a little self-discovery, and your next favourite diary.</p>
-            <button className="vibe-start" onClick={startQuiz}>
-              Find My Vibe <ArrowRight size={18} />
+            <p className="vibe-intro-sub">
+              Answer 4 quick questions to discover the diary cover made for your energy.
+            </p>
+            <button type="button" className="vibe-next-pill" onClick={startQuiz}>
+              Start Vibe Quiz <ArrowRight size={17} />
             </button>
-            <div className="vibe-mini-stack" aria-hidden="true">
-              <MiniBook id="ribbon" />
-              <MiniBook id="midnight" />
-              <MiniBook id="floral" />
-            </div>
           </div>
         ) : complete ? (
-          <div className="vibe-result" aria-live="polite">
-            <div className="completion-burst" aria-hidden="true">
-              <span>✦</span>
-              <span>·</span>
-              <span>✧</span>
-              <span>✦</span>
-              <div>
-                <Check size={24} strokeWidth={2.5} />
-              </div>
-            </div>
-            <p className="eyebrow">Your diary personality!</p>
-            <h2>
+          <div className="vibe-dream-body vibe-result-body" aria-live="polite">
+            <span className="vibe-result-tag">Your diary personality</span>
+            <h2 className="vibe-question-heading">
               You’re feeling <em>{result.mood}.</em>
+              <svg viewBox="0 0 220 16" className="vibe-sketch-underline" aria-hidden="true">
+                <path
+                  d="M8 7C65 3 155 3 212 8M24 12C82 9 148 9 196 13"
+                  stroke="#492d63"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+              </svg>
             </h2>
-            <div className="result-layout">
-              <div className="result-product">
-                <div className="result-book-glow" />
+
+            <div className="vibe-result-glass-card">
+              <div className="vibe-result-book">
                 <MiniBook id={result.coverId} />
               </div>
-              <div className="result-copy">
-                <span>Your perfect match</span>
+              <div className="vibe-result-details">
+                <small>Your perfect match</small>
                 <h3>{product.name}</h3>
                 <p>{result.explanation}</p>
-                <div className="result-price">
-                  <b>${product.price.toFixed(2)}</b>
-                  <small>Demo pricing</small>
-                </div>
-                <div className="result-actions">
+                <div className="vibe-result-buttons">
                   <button
-                    className="result-preview-button"
+                    type="button"
+                    className="vibe-next-pill"
                     onClick={() => onPreview(result.coverId)}
                   >
                     Preview in 3D <ArrowRight size={16} />
                   </button>
                   <button
-                    className={`result-cart-button ${addingCover === result.coverId ? "is-added" : ""}`}
+                    type="button"
+                    className="vibe-glass-pill-btn"
                     onClick={() => onAddToCart(result.coverId)}
                   >
                     {addingCover === result.coverId ? (
@@ -843,74 +1967,274 @@ function DiaryVibeQuiz({
                     ) : (
                       <ShoppingBag size={16} />
                     )}
-                    {addingCover === result.coverId ? "Added!" : "Add to Cart"}
+                    {addingCover === result.coverId
+                      ? "Added!"
+                      : `Add to Cart - $${product.price}`}
                   </button>
                 </div>
-                <button className="retake-button" onClick={retakeQuiz}>
-                  <RotateCcw size={14} /> Retake Quiz
-                </button>
               </div>
+            </div>
+
+            <div className="vibe-bottom-controls">
+              <button type="button" className="vibe-glass-pill-btn" onClick={retakeQuiz}>
+                <RotateCcw size={15} /> Retake Quiz
+              </button>
             </div>
           </div>
         ) : (
-          <div className="vibe-quiz" aria-live="polite">
-            <div className="quiz-topline">
-              <div>
-                <p className="eyebrow">Find Your Diary Vibe</p>
-                <span>
-                  Question {step + 1} of {quizQuestions.length}
-                </span>
-              </div>
-              <b>{Math.round(((step + 1) / quizQuestions.length) * 100)}%</b>
-            </div>
-            <div
-              className="quiz-progress"
-              role="progressbar"
-              aria-label="Quiz progress"
-              aria-valuemin={1}
-              aria-valuemax={quizQuestions.length}
-              aria-valuenow={step + 1}
-            >
-              <span style={{ width: `${((step + 1) / quizQuestions.length) * 100}%` }} />
-            </div>
-            <div className="quiz-question" key={step}>
-              <h2>{quizQuestions[step].prompt}</h2>
+          <>
+            {/* Top-Right Progress Bar */}
+            <div className="vibe-progress-corner">
+              <span>{progressPercent}%</span>
               <div
-                className="answer-grid"
+                className="vibe-progress-track"
+                role="progressbar"
+                aria-label="Quiz progress"
+                aria-valuemin={1}
+                aria-valuemax={quizQuestions.length}
+                aria-valuenow={step + 1}
+              >
+                <i style={{ width: `${progressPercent}%` }} />
+              </div>
+            </div>
+
+            {/* Center Question + 2x2 Glassmorphic Pill Options */}
+            <div className="vibe-dream-body" key={step} aria-live="polite">
+              <h2 className="vibe-question-heading">
+                {quizQuestions[step].prompt}
+                <svg viewBox="0 0 220 16" className="vibe-sketch-underline" aria-hidden="true">
+                  <path
+                    d="M8 7C65 3 155 3 212 8M24 12C82 9 148 9 196 13"
+                    stroke="#492d63"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                </svg>
+              </h2>
+
+              <div
+                className="vibe-glass-options-grid"
                 role="radiogroup"
                 aria-label={quizQuestions[step].prompt}
               >
-                {quizQuestions[step].options.map((option, index) => (
-                  <button
-                    key={option.label}
-                    className={answers[step] === index ? "selected" : ""}
-                    role="radio"
-                    aria-checked={answers[step] === index}
-                    onClick={() => selectAnswer(index)}
-                  >
-                    <span>{String.fromCharCode(65 + index)}</span>
-                    <b>{option.label}</b>
-                    <i>{answers[step] === index && <Check size={15} strokeWidth={3} />}</i>
-                  </button>
-                ))}
+                {quizQuestions[step].options.map((option, index) => {
+                  const isSelected = answers[step] === index;
+                  return (
+                    <button
+                      key={option.label}
+                      type="button"
+                      className={`vibe-glass-option ${isSelected ? "selected" : ""}`}
+                      role="radio"
+                      aria-checked={isSelected}
+                      onClick={() => selectAnswer(index)}
+                    >
+                      <span>{option.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
-            <div className="quiz-navigation">
+
+            {/* Bottom Back & Next Buttons */}
+            <div className="vibe-bottom-controls">
               <button
-                className="quiz-back"
-                onClick={() => (step === 0 ? setStarted(false) : setStep((current) => current - 1))}
+                type="button"
+                className="vibe-glass-pill-btn"
+                onClick={() => (step === 0 ? setStarted(false) : setStep((c) => c - 1))}
               >
-                <ChevronLeft size={17} /> Back
+                <span aria-hidden="true">←</span> Back
               </button>
-              <button className="quiz-next" onClick={goNext} disabled={answers[step] === null}>
-                {step === quizQuestions.length - 1 ? "Reveal My Vibe" : "Next"}
-                <ChevronRight size={17} />
+
+              <button
+                type="button"
+                className="vibe-next-pill"
+                onClick={goNext}
+                disabled={answers[step] === null}
+              >
+                {step === quizQuestions.length - 1 ? "Reveal Vibe" : "Next"}{" "}
+                <ArrowRight size={16} />
               </button>
             </div>
-          </div>
+          </>
         )}
       </div>
     </section>
+  );
+}
+
+type WaveVariant =
+  | "ribbon-cascade"
+  | "scallop-cloud"
+  | "twist-wave"
+  | "stitch-hill"
+  | "footer-wave";
+
+function WavySeparator({
+  variant,
+  topColor = "#fcf4f8",
+  bottomColor = "#fcf4f8",
+  flip = false,
+}: {
+  variant: WaveVariant;
+  topColor?: string;
+  bottomColor?: string;
+  flip?: boolean;
+}) {
+  return (
+    <div
+      className={`wavy-separator wavy-${variant} ${flip ? "is-flipped" : ""}`}
+      style={{ background: topColor }}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 1440 130"
+        preserveAspectRatio="none"
+        className="wavy-separator-svg"
+      >
+        {variant === "ribbon-cascade" && (
+          <>
+            <path
+              d="M0,38 C280,108 540,-12 860,54 C1120,108 1310,22 1440,46 L1440,130 L0,130 Z"
+              fill="rgba(214, 186, 244, 0.44)"
+            />
+            <path
+              d="M0,66 C340,14 640,118 980,52 C1210,8 1340,74 1440,58 L1440,130 L0,130 Z"
+              fill="rgba(246, 206, 224, 0.48)"
+            />
+            <path
+              d="M0,56 C320,104 610,6 940,64 C1190,108 1330,36 1440,54"
+              fill="none"
+              stroke="#b48cd8"
+              strokeWidth="1.6"
+              strokeDasharray="5 7"
+              strokeLinecap="round"
+            />
+            <path
+              d="M0,84 C310,126 620,34 960,86 C1200,122 1340,68 1440,82 L1440,130 L0,130 Z"
+              fill={bottomColor}
+            />
+            {/* Floating sparkle & tiny heart charms */}
+            <path
+              d="M420 26l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z"
+              fill="#f4be64"
+            />
+            <path
+              d="M1065 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"
+              fill="#9d72ce"
+            />
+            <path
+              transform="translate(745, 48) scale(0.65)"
+              d="M0 6C-6 0-12-4-12-9a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-6 9-12 15z"
+              fill="none"
+              stroke="#9d72ce"
+              strokeWidth="2"
+            />
+          </>
+        )}
+
+        {variant === "scallop-cloud" && (
+          <>
+            <path
+              d="M0,44 Q120,4 240,46 T480,44 T720,46 T960,42 T1200,46 T1440,42 L1440,130 L0,130 Z"
+              fill="rgba(255, 255, 255, 0.62)"
+            />
+            <path
+              d="M0,64 C260,24 520,106 820,56 C1100,10 1290,86 1440,54 L1440,130 L0,130 Z"
+              fill="rgba(214, 185, 244, 0.38)"
+            />
+            <path
+              d="M0,82 Q180,44 360,80 T720,82 T1080,78 T1440,84 L1440,130 L0,130 Z"
+              fill={bottomColor}
+            />
+            <path
+              d="M295 24l2.2 5.5 5.5 2.2-5.5 2.2-2.2 5.5-2.2-5.5-5.5-2.2 5.5-2.2z"
+              fill="#f4be64"
+            />
+            <path
+              d="M1155 24l2.2 5.5 5.5 2.2-5.5 2.2-2.2 5.5-2.2-5.5-5.5-2.2 5.5-2.2z"
+              fill="#9d72ce"
+            />
+          </>
+        )}
+
+        {variant === "twist-wave" && (
+          <>
+            <path
+              d="M0,34 C360,116 720,8 1080,88 C1260,122 1370,72 1440,56 L1440,130 L0,130 Z"
+              fill="rgba(205, 176, 242, 0.38)"
+            />
+            <path
+              d="M0,86 C340,12 700,114 1060,34 C1240,-4 1360,48 1440,68 L1440,130 L0,130 Z"
+              fill="rgba(249, 212, 204, 0.46)"
+            />
+            <path
+              d="M0,74 C360,18 720,108 1080,42 C1260,12 1360,52 1440,64"
+              fill="none"
+              stroke="rgba(155, 114, 207, 0.42)"
+              strokeWidth="1.8"
+            />
+            <path
+              d="M0,90 C320,44 680,122 1040,74 C1250,46 1360,82 1440,76 L1440,130 L0,130 Z"
+              fill={bottomColor}
+            />
+            <circle cx="535" cy="56" r="3" fill="#f4be64" />
+            <circle cx="910" cy="64" r="2.5" fill="#9d72ce" />
+          </>
+        )}
+
+        {variant === "stitch-hill" && (
+          <>
+            <path
+              d="M0,52 C380,102 680,14 1060,68 C1260,96 1370,54 1440,46 L1440,130 L0,130 Z"
+              fill="rgba(216, 194, 242, 0.36)"
+            />
+            <path
+              d="M0,68 C360,114 680,26 1050,78 C1250,104 1365,68 1440,60"
+              fill="none"
+              stroke="#c59ee3"
+              strokeWidth="1.8"
+              strokeDasharray="3 6"
+              strokeLinecap="round"
+            />
+            <path
+              d="M0,80 C360,122 680,36 1050,86 C1250,112 1365,78 1440,72 L1440,130 L0,130 Z"
+              fill={bottomColor}
+            />
+            <path
+              d="M685 36l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"
+              fill="#f4be64"
+            />
+          </>
+        )}
+
+        {variant === "footer-wave" && (
+          <>
+            <path
+              d="M0,36 C320,92 640,8 980,62 C1200,96 1340,42 1440,34 L1440,130 L0,130 Z"
+              fill="rgba(214, 184, 244, 0.45)"
+            />
+            <path
+              d="M0,62 C360,16 700,104 1060,48 C1260,18 1360,64 1440,56 L1440,130 L0,130 Z"
+              fill="rgba(247, 208, 226, 0.5)"
+            />
+            <path
+              d="M0,84 C340,120 680,42 1040,86 C1250,110 1360,76 1440,74 L1440,130 L0,130 Z"
+              fill={bottomColor}
+            />
+            <path
+              transform="translate(520, 44) scale(0.6)"
+              d="M0 6C-6 0-12-4-12-9a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-6 9-12 15z"
+              fill="#b88ce0"
+            />
+            <path
+              d="M1120 34l2.2 5.5 5.5 2.2-5.5 2.2-2.2 5.5-2.2-5.5-5.5-2.2 5.5-2.2z"
+              fill="#f4be64"
+            />
+          </>
+        )}
+      </svg>
+    </div>
   );
 }
 
@@ -935,7 +2259,6 @@ export default function App() {
   const [toast, setToast] = useState<ToastState | null>(null);
   const [bagBouncing, setBagBouncing] = useState(false);
   const [addingCover, setAddingCover] = useState<CoverId | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
   const drag = useRef<{
     x: number;
     y: number;
@@ -1246,7 +2569,6 @@ export default function App() {
     const deltaX = event.clientX - drag.current.lastX;
     const deltaY = event.clientY - drag.current.lastY;
 
-    // Smooth recent pointer velocity so quick flicks feel physical without becoming erratic.
     drag.current.velocityX = drag.current.velocityX * 0.55 + ((deltaX * 0.55) / elapsed) * 0.45;
     drag.current.velocityY = drag.current.velocityY * 0.55 + ((-deltaY * 0.18) / elapsed) * 0.45;
     drag.current.lastX = event.clientX;
@@ -1366,12 +2688,6 @@ export default function App() {
           <a href="#journal">Journal</a>
         </nav>
         <div className="nav-actions">
-          <div className={`search-wrap ${searchOpen ? "open" : ""}`}>
-            <input aria-label="Search diaries" placeholder="Search diaries" />
-            <button aria-label="Search" onClick={() => setSearchOpen((open) => !open)}>
-              <Search size={19} />
-            </button>
-          </div>
           <button
             className="icon-button desktop-heart"
             aria-label={`Open wishlist, ${wishlist.length} items`}
@@ -1401,16 +2717,6 @@ export default function App() {
           <p className="hero-description">
             Find your perfect diary. Explore every little detail before making it yours.
           </p>
-          <a
-            href="#preview"
-            className="primary-button"
-            onClick={(event) => {
-              event.preventDefault();
-              revealProductExperience();
-            }}
-          >
-            Try 3D Preview <ArrowRight size={18} />
-          </a>
         </div>
         <div className="hero-visual" aria-label="A rotating preview of the Good Things Ahead diary">
           <div className="hero-blob" />
@@ -1424,6 +2730,12 @@ export default function App() {
         </div>
       </section>
 
+      <WavySeparator
+        variant="ribbon-cascade"
+        topColor="#fcf4f8"
+        bottomColor="#f9f1f7"
+      />
+
       <DiaryLibrary
         leaving={libraryLeaving}
         transitioningId={transitioningId}
@@ -1432,220 +2744,288 @@ export default function App() {
         onWishlist={toggleWishlistItem}
       />
 
+      <WavySeparator
+        variant="scallop-cloud"
+        topColor="#efe0f5"
+        bottomColor="#fcf4f8"
+      />
+
       <DiaryVibeQuiz
         onPreview={previewQuizResult}
         onAddToCart={addCoverToCart}
         addingCover={addingCover}
       />
 
-      {productExperienceOpen && (
-        <section className="preview-section" id="preview">
-          <button className="experience-back" onClick={closeProductExperience}>
-            <ChevronLeft size={16} /> Back to Diary Library
-          </button>
-          <div className="section-heading">
-            <p className="eyebrow">Made for your main character moments</p>
-            <h2>
-              Meet your diary, <em>from every angle.</em>
-            </h2>
-            <p>
-              Drag it, spin it, zoom in. Get to know your next favourite diary before it arrives.
-            </p>
-          </div>
+      <WavySeparator
+        variant="twist-wave"
+        topColor="#fcf4f8"
+        bottomColor="#fcf4f9"
+      />
 
-          <div className="preview-layout">
-            <div className="preview-card">
-              <div className="preview-topline">
-                <span>
-                  <i /> Interactive preview
-                </span>
-                <span>Drag to rotate</span>
-              </div>
-              <div
-                className={`book-stage is-${motionMode}`}
-                tabIndex={0}
-                role="application"
-                aria-label="Interactive 3D diary. Drag or use arrow keys to rotate."
-                onPointerDown={onPointerDown}
-                onPointerMove={onPointerMove}
-                onPointerUp={endDrag}
-                onPointerCancel={endDrag}
-                onKeyDown={onPreviewKeyDown}
+      {productExperienceOpen && (
+        <>
+          <section className="preview-section" id="preview">
+            <div className="preview-wave-hero">
+              <svg
+                viewBox="0 0 1440 320"
+                preserveAspectRatio="none"
+                className="preview-wave-bg"
+                aria-hidden="true"
               >
-                <div className="quick-view-bar" aria-label="Quick diary views">
-                  {(["front", "back", "spine", "360"] as const).map((view) => (
-                    <button
-                      key={view}
-                      className={activeView === view ? "active" : ""}
-                      aria-pressed={activeView === view}
-                      onPointerDown={(event) => event.stopPropagation()}
-                      onClick={() => showQuickView(view)}
-                    >
-                      {view === "360" ? "360°" : view[0].toUpperCase() + view.slice(1)}
-                    </button>
-                  ))}
-                </div>
-                <div
-                  className="stage-shadow"
-                  style={{
-                    transform: `translateX(${Math.sin((rotation * Math.PI) / 180) * 18}px) scale(${zoom / 100})`,
-                  }}
+                <path
+                  d="M0,0 L1440,0 L1440,215 C1180,295 920,145 640,225 C380,295 180,185 0,240 Z"
+                  fill="rgba(218, 190, 246, 0.42)"
                 />
-                <div
-                  className="diary-3d"
-                  style={{
-                    transform: `scale(${zoom / 100}) rotateX(${tilt}deg) rotateY(${rotation}deg)`,
-                  }}
-                >
-                  <div className="book-face book-front">
-                    {customTexture ? (
-                      <img
-                        className="custom-cover-texture"
-                        src={customTexture}
-                        alt="Your customized diary cover"
-                      />
-                    ) : (
-                      <CoverArtwork id={selectedId} />
-                    )}
-                  </div>
-                  <div className="book-face book-back">
-                    {customBackTexture ? (
-                      <img
-                        className="custom-cover-texture"
-                        src={customBackTexture}
-                        alt="Your customized diary back cover"
-                      />
-                    ) : (
-                      <BackCoverArtwork id={selectedId} />
-                    )}
-                  </div>
-                  <SpiralBinding />
-                  <div className="book-pages book-pages-right" />
-                  <div className="book-pages book-pages-left" />
-                  <div className="book-pages book-pages-top" />
-                  <div className="book-pages book-pages-bottom" />
-                </div>
-                <div className="drag-hint">
-                  <ChevronLeft size={15} /> drag <ChevronRight size={15} />
-                </div>
-              </div>
-              <div className="controls">
-                <label>
-                  <span>
-                    <b>Rotation</b>
-                    <output>{Math.round(((rotation % 360) + 360) % 360)}°</output>
-                  </span>
-                  <input
-                    type="range"
-                    min="0"
-                    max="360"
-                    value={((rotation % 360) + 360) % 360}
-                    onChange={(event) => {
-                      stopInertia();
-                      setMotionMode("idle");
-                      setActiveView(null);
-                      updateRotation(Number(event.target.value));
-                    }}
-                    aria-label="Diary rotation"
-                  />
-                </label>
-                <button className="reset-button" onClick={resetPreview}>
-                  <RotateCcw size={16} /> Reset view
+                <path
+                  d="M0,0 L1440,0 L1440,255 C1160,185 880,310 560,235 C310,175 140,275 0,245 Z"
+                  fill="rgba(247, 208, 228, 0.44)"
+                />
+                <path
+                  d="M0,195 C320,265 620,130 960,215 C1190,270 1330,185 1440,205"
+                  fill="none"
+                  stroke="#b78edc"
+                  strokeWidth="1.6"
+                  strokeDasharray="5 7"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M0,255 C340,315 680,195 1040,275 C1240,315 1360,260 1440,250 L1440,320 L0,320 Z"
+                  fill="#fcf4f8"
+                />
+                <path
+                  d="M415 58l2.6 6.8 6.8 2.6-6.8 2.6-2.6 6.8-2.6-6.8-6.8-2.6 6.8-2.6z"
+                  fill="#f4be64"
+                />
+                <path
+                  d="M1085 68l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"
+                  fill="#9d72ce"
+                />
+                <path
+                  transform="translate(745, 34) scale(0.65)"
+                  d="M0 6C-6 0-12-4-12-9a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-6 9-12 15z"
+                  fill="none"
+                  stroke="#9d72ce"
+                  strokeWidth="2"
+                />
+              </svg>
+
+              <div className="preview-wave-hero-inner">
+                <button className="experience-back" onClick={closeProductExperience}>
+                  <ChevronLeft size={16} /> Back to Diary Library
                 </button>
-                <div className="zoom-control">
-                  <b>Zoom</b>
-                  <button
-                    aria-label="Zoom out"
-                    onClick={() => setZoom((value) => Math.max(75, value - 5))}
-                  >
-                    <Minus size={15} />
-                  </button>
-                  <input
-                    type="range"
-                    min="75"
-                    max="125"
-                    value={zoom}
-                    onChange={(event) => setZoom(Number(event.target.value))}
-                    aria-label="Diary zoom"
-                  />
-                  <button
-                    aria-label="Zoom in"
-                    onClick={() => setZoom((value) => Math.min(125, value + 5))}
-                  >
-                    <Plus size={15} />
-                  </button>
-                  <output>{zoom}%</output>
+                <div className="section-heading">
+                  <p className="eyebrow">Made for your main character moments</p>
+                  <h2>
+                    Meet your diary, <em>from every angle.</em>
+                  </h2>
+                  <p>
+                    Get to know your next favourite diary before it arrives.
+                  </p>
                 </div>
               </div>
             </div>
 
-            <aside className="selection-panel">
-              <div className="selection-head">
-                <div>
-                  <p className="eyebrow">Pick your personality</p>
-                  <h3>Choose Your Cover</h3>
+            <div className="preview-layout">
+              <div className="preview-card">
+                <div className="preview-topline">
+                  <span>
+                    <i /> Interactive preview
+                  </span>
+                  <span>Drag to rotate</span>
                 </div>
-                <button
-                  className={`heart-button ${isWishlisted ? "active" : ""}`}
-                  onClick={toggleWishlist}
-                  aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+                <div
+                  className={`book-stage is-${motionMode}`}
+                  tabIndex={0}
+                  role="application"
+                  aria-label="Interactive 3D diary. Drag or use arrow keys to rotate."
+                  onPointerDown={onPointerDown}
+                  onPointerMove={onPointerMove}
+                  onPointerUp={endDrag}
+                  onPointerCancel={endDrag}
+                  onKeyDown={onPreviewKeyDown}
                 >
-                  <Heart size={21} fill={isWishlisted ? "currentColor" : "none"} />
-                </button>
-              </div>
-
-              <div className="cover-options" role="radiogroup" aria-label="Diary covers">
-                {covers.map((cover) => (
-                  <button
-                    key={cover.id}
-                    className={`cover-option ${selectedId === cover.id ? "selected" : ""}`}
-                    onClick={() => selectCover(cover.id)}
-                    role="radio"
-                    aria-checked={selectedId === cover.id}
+                  <div className="quick-view-bar" aria-label="Quick diary views">
+                    {(["front", "back", "spine", "360"] as const).map((view) => (
+                      <button
+                        key={view}
+                        className={activeView === view ? "active" : ""}
+                        aria-pressed={activeView === view}
+                        onPointerDown={(event) => event.stopPropagation()}
+                        onClick={() => showQuickView(view)}
+                      >
+                        {view === "360" ? "360°" : view[0].toUpperCase() + view.slice(1)}
+                      </button>
+                    ))}
+                  </div>
+                  <div
+                    className="stage-shadow"
+                    style={{
+                      transform: `translateX(${Math.sin((rotation * Math.PI) / 180) * 18}px) scale(${zoom / 100})`,
+                    }}
+                  />
+                  <div
+                    className="diary-3d"
+                    style={{
+                      transform: `scale(${zoom / 100}) rotateX(${tilt}deg) rotateY(${rotation}deg)`,
+                    }}
                   >
-                    <MiniBook id={cover.id} />
-                    <span className="cover-option-copy">
-                      <b>{cover.shortName}</b>
-                      <small>{cover.name}</small>
+                    <div className="book-face book-front">
+                      {customTexture ? (
+                        <img
+                          className="custom-cover-texture"
+                          src={customTexture}
+                          alt="Your customized diary cover"
+                        />
+                      ) : (
+                        <CoverArtwork id={selectedId} />
+                      )}
+                    </div>
+                    <div className="book-face book-back">
+                      {customBackTexture ? (
+                        <img
+                          className="custom-cover-texture"
+                          src={customBackTexture}
+                          alt="Your customized diary back cover"
+                        />
+                      ) : (
+                        <BackCoverArtwork id={selectedId} />
+                      )}
+                    </div>
+                    <SpiralBinding />
+                    <div className="book-pages book-pages-right" />
+                    <div className="book-pages book-pages-left" />
+                    <div className="book-pages book-pages-top" />
+                    <div className="book-pages book-pages-bottom" />
+                  </div>
+                  <div className="drag-hint">
+                    <ChevronLeft size={15} /> drag <ChevronRight size={15} />
+                  </div>
+                </div>
+                <div className="controls">
+                  <label>
+                    <span>
+                      <b>Rotation</b>
+                      <output>{Math.round(((rotation % 360) + 360) % 360)}°</output>
                     </span>
-                    {selectedId === cover.id && (
-                      <span className="option-check">
-                        <Check size={14} strokeWidth={3} />
-                      </span>
-                    )}
+                    <input
+                      type="range"
+                      min="0"
+                      max="360"
+                      value={((rotation % 360) + 360) % 360}
+                      onChange={(event) => {
+                        stopInertia();
+                        setMotionMode("idle");
+                        setActiveView(null);
+                        updateRotation(Number(event.target.value));
+                      }}
+                      aria-label="Diary rotation"
+                    />
+                  </label>
+                  <button className="reset-button" onClick={resetPreview}>
+                    <RotateCcw size={16} /> Reset view
                   </button>
-                ))}
-              </div>
-
-              <div className="selected-product">
-                <span>Selected cover</span>
-                <h4>{customTexture ? "Your Custom Diary" : selected.name}</h4>
-                <p>{customTexture ? "Designed by you" : selected.eyebrow}</p>
-                <p className="product-description">
-                  {customTexture
-                    ? "Your artwork is mapped directly onto this interactive 3D spiral diary."
-                    : selected.description}
-                </p>
-                <div>
-                  <b>${(selected.price + (customTexture ? 6 : 0)).toFixed(2)}</b>
-                  <small>Demo pricing</small>
+                  <div className="zoom-control">
+                    <b>Zoom</b>
+                    <button
+                      aria-label="Zoom out"
+                      onClick={() => setZoom((value) => Math.max(75, value - 5))}
+                    >
+                      <Minus size={15} />
+                    </button>
+                    <input
+                      type="range"
+                      min="75"
+                      max="125"
+                      value={zoom}
+                      onChange={(event) => setZoom(Number(event.target.value))}
+                      aria-label="Diary zoom"
+                    />
+                    <button
+                      aria-label="Zoom in"
+                      onClick={() => setZoom((value) => Math.min(125, value + 5))}
+                    >
+                      <Plus size={15} />
+                    </button>
+                    <output>{zoom}%</output>
+                  </div>
                 </div>
               </div>
-              <button className="customize-cover-button" onClick={() => setCustomizerOpen(true)}>
-                <Sparkles size={17} />{" "}
-                {customDesign ? "Continue Editing Cover" : "Design Your Own Cover"}
-              </button>
-              <button
-                className={`add-button ${addingCover === selectedId ? "is-added" : ""}`}
-                onClick={addToCart}
-              >
-                {addingCover === selectedId ? <Check size={18} /> : <ShoppingBag size={18} />}
-                {addingCover === selectedId ? "Added to Bag!" : "Add to Cart"}
-              </button>
-              <p className="prototype-note">A front-end preview — no payment will be taken.</p>
-            </aside>
-          </div>
-        </section>
+
+              <aside className="selection-panel">
+                <div className="selection-head">
+                  <div>
+                    <p className="eyebrow">Pick your personality</p>
+                    <h3>Choose Your Cover</h3>
+                  </div>
+                  <button
+                    className={`heart-button ${isWishlisted ? "active" : ""}`}
+                    onClick={toggleWishlist}
+                    aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+                  >
+                    <Heart size={21} fill={isWishlisted ? "currentColor" : "none"} />
+                  </button>
+                </div>
+
+                <div className="cover-options" role="radiogroup" aria-label="Diary covers">
+                  {covers.map((cover) => (
+                    <button
+                      key={cover.id}
+                      className={`cover-option ${selectedId === cover.id ? "selected" : ""}`}
+                      onClick={() => selectCover(cover.id)}
+                      role="radio"
+                      aria-checked={selectedId === cover.id}
+                    >
+                      <MiniBook id={cover.id} />
+                      <span className="cover-option-copy">
+                        <b>{cover.shortName}</b>
+                        <small>{cover.name}</small>
+                      </span>
+                      {selectedId === cover.id && (
+                        <span className="option-check">
+                          <Check size={14} strokeWidth={3} />
+                        </span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="selected-product">
+                  <span>Selected cover</span>
+                  <h4>{customTexture ? "Your Custom Diary" : selected.name}</h4>
+                  <p>{customTexture ? "Designed by you" : selected.eyebrow}</p>
+                  <p className="product-description">
+                    {customTexture
+                      ? "Your artwork is mapped directly onto this interactive 3D spiral diary."
+                      : selected.description}
+                  </p>
+                  <div>
+                    <b>${(selected.price + (customTexture ? 6 : 0)).toFixed(2)}</b>
+                    <small>Demo pricing</small>
+                  </div>
+                </div>
+                <button className="customize-cover-button" onClick={() => setCustomizerOpen(true)}>
+                  <Sparkles size={17} />{" "}
+                  {customDesign ? "Continue Editing Cover" : "Design Your Own Cover"}
+                </button>
+                <button
+                  className={`add-button ${addingCover === selectedId ? "is-added" : ""}`}
+                  onClick={addToCart}
+                >
+                  {addingCover === selectedId ? <Check size={18} /> : <ShoppingBag size={18} />}
+                  {addingCover === selectedId ? "Added to Bag!" : "Add to Cart"}
+                </button>
+                <p className="prototype-note">A front-end preview — no payment will be taken.</p>
+              </aside>
+            </div>
+          </section>
+
+          <WavySeparator
+            variant="stitch-hill"
+            topColor="#fcf4f8"
+            bottomColor="#fcf4f9"
+            flip
+          />
+        </>
       )}
 
       <section className="patterns-section" id="journal">
@@ -1691,6 +3071,12 @@ export default function App() {
         </div>
       </section>
 
+      <WavySeparator
+        variant="stitch-hill"
+        topColor="#f9eff7"
+        bottomColor="#fcf4f8"
+      />
+
       <section className="why-section" id="why">
         <div className="why-intro">
           <h2>
@@ -1722,6 +3108,12 @@ export default function App() {
           </article>
         </div>
       </section>
+
+      <WavySeparator
+        variant="footer-wave"
+        topColor="#fcf4f8"
+        bottomColor="#f4e6f6"
+      />
 
       <footer>
         <a href="#" className="logo" onClick={scrollHome}>

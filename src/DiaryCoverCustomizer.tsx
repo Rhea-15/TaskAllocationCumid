@@ -50,15 +50,15 @@ type TextLayer = {
   scale: number;
 };
 type StickerKind =
-  | "heart"
-  | "star"
-  | "flower"
-  | "bow"
-  | "butterfly"
-  | "cloud"
-  | "sparkle"
-  | "smile"
-  | "doodle";
+  | "gingham-bow"
+  | "chrome-stars"
+  | "vinyl"
+  | "dark-lily"
+  | "halftone-butterfly"
+  | "retro-camera"
+  | "headphones"
+  | "halftone-bow"
+  | "saturn";
 type StickerLayer = {
   id: string;
   type: "sticker";
@@ -114,17 +114,229 @@ const bases: Array<{
 ];
 
 const palette = ["#9b72d2", "#e58baa", "#4b2f59", "#26232a", "#5c87c8", "#64936c"];
-const stickerKinds: Array<{ id: StickerKind; label: string; mark: string }> = [
-  { id: "heart", label: "Heart", mark: "♡" },
-  { id: "star", label: "Star", mark: "★" },
-  { id: "flower", label: "Flower", mark: "✿" },
-  { id: "bow", label: "Bow", mark: "⋈" },
-  { id: "butterfly", label: "Butterfly", mark: "∞" },
-  { id: "cloud", label: "Cloud", mark: "☁" },
-  { id: "sparkle", label: "Sparkle", mark: "✦" },
-  { id: "smile", label: "Smiley", mark: "◡" },
-  { id: "doodle", label: "Doodle", mark: "〰" },
+
+const CUSTOM_STICKER_SVGS: Partial<Record<StickerKind, string>> = {
+  "gingham-bow": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <defs>
+      <pattern id="gingham" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+        <rect width="12" height="12" fill="#ffffff"/>
+        <rect width="6" height="6" fill="#141414"/>
+        <rect x="6" y="0" width="6" height="6" fill="#888888"/>
+        <rect x="0" y="6" width="6" height="6" fill="#888888"/>
+      </pattern>
+    </defs>
+    <g stroke="#111111" stroke-width="2" stroke-linejoin="round">
+      <path d="M56 46 L26 92 L41 102 L61 52 Z" fill="url(#gingham)"/>
+      <path d="M64 46 L94 98 L78 106 L59 52 Z" fill="url(#gingham)"/>
+      <path d="M56 44 C36 22 18 26 20 43 C22 54 44 50 56 47 Z" fill="url(#gingham)"/>
+      <path d="M64 44 C82 18 100 22 98 40 C96 52 75 49 64 47 Z" fill="url(#gingham)"/>
+      <rect x="53" y="39" width="14" height="14" rx="4" fill="url(#gingham)"/>
+    </g>
+  </svg>`,
+
+  "chrome-stars": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <defs>
+      <radialGradient id="chrome-grad" cx="35%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="28%" stop-color="#e3e7ed"/>
+        <stop offset="56%" stop-color="#686f7a"/>
+        <stop offset="80%" stop-color="#23272e"/>
+        <stop offset="100%" stop-color="#cfd5de"/>
+      </radialGradient>
+    </defs>
+    <g stroke="#2a2e36" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M56 10 C61 10 64 25 68 27 C72 29 88 24 90 29 C92 34 78 44 78 49 C78 54 90 65 86 69 C82 73 67 64 62 66 C57 68 53 84 48 83 C43 82 45 66 41 63 C37 60 21 65 19 60 C17 55 31 46 32 41 C33 36 22 23 26 19 C30 15 44 25 49 23 C53 21 51 10 56 10 Z" fill="url(#chrome-grad)"/>
+      <path d="M84 62 C88 62 90 73 93 74 C96 76 107 72 109 76 C110 80 100 87 100 91 C100 95 109 103 106 106 C103 109 92 102 88 104 C85 105 82 117 78 116 C74 115 76 104 73 101 C70 99 58 103 56 99 C55 95 65 89 66 85 C67 81 59 72 62 69 C65 66 75 73 79 72 C82 70 80 62 84 62 Z" fill="url(#chrome-grad)"/>
+      <path d="M28 66 C31 66 32 74 34 75 C36 76 44 74 45 76 C46 79 39 84 39 87 C39 90 45 95 43 97 C41 99 33 94 31 95 C28 96 26 105 24 104 C21 103 22 95 20 93 C18 92 10 94 9 92 C8 89 15 84 16 82 C16 79 10 73 12 71 C14 69 22 74 24 73 C26 72 25 66 28 66 Z" fill="url(#chrome-grad)"/>
+    </g>
+    <path d="M44 27 Q54 34 64 26" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M75 75 Q83 80 90 74" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+  </svg>`,
+
+  vinyl: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="56" fill="#ffffff"/>
+    <circle cx="60" cy="60" r="50" fill="#121212"/>
+    <path d="M22 48 A40 40 0 0 1 54 21 L56 32 A29 29 0 0 0 32 52 Z" fill="#ffffff" opacity="0.9"/>
+    <path d="M28 52 A34 34 0 0 1 52 27" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="3 2"/>
+    <path d="M98 68 A40 40 0 0 1 64 99 L62 88 A29 29 0 0 0 88 65 Z" fill="#ffffff" opacity="0.9"/>
+    <path d="M92 66 A34 34 0 0 1 66 93" fill="none" stroke="#121212" stroke-width="2" stroke-dasharray="4 2"/>
+    <circle cx="60" cy="60" r="39" fill="none" stroke="#363636" stroke-width="0.9"/>
+    <circle cx="60" cy="60" r="31" fill="none" stroke="#363636" stroke-width="0.9"/>
+    <circle cx="60" cy="60" r="21" fill="#121212"/>
+    <circle cx="60" cy="60" r="16" fill="#ffffff"/>
+    <circle cx="60" cy="60" r="2.6" fill="#121212"/>
+  </svg>`,
+
+  "dark-lily": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <defs>
+      <linearGradient id="lily-petal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#191722"/>
+        <stop offset="55%" stop-color="#48415c"/>
+        <stop offset="100%" stop-color="#8b82a6"/>
+      </linearGradient>
+    </defs>
+    <g stroke="#ffffff" stroke-width="7" stroke-linejoin="round" fill="#ffffff">
+      <path d="M68 42 C72 18 96 16 104 34 C90 42 78 46 68 42 Z"/>
+      <path d="M52 54 C30 34 12 48 16 68 C32 68 44 62 52 54 Z"/>
+      <path d="M56 62 C36 74 34 98 52 104 C62 90 62 74 56 62 Z"/>
+      <path d="M64 60 C82 76 102 70 100 52 C86 48 72 52 64 60 Z"/>
+      <path d="M60 56 C48 34 62 14 78 22 C76 38 68 48 60 56 Z"/>
+    </g>
+    <g stroke="#1b1824" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M68 42 C72 18 96 16 104 34 C90 42 78 46 68 42 Z" fill="url(#lily-petal)"/>
+      <path d="M52 54 C30 34 12 48 16 68 C32 68 44 62 52 54 Z" fill="url(#lily-petal)"/>
+      <path d="M56 62 C36 74 34 98 52 104 C62 90 62 74 56 62 Z" fill="url(#lily-petal)"/>
+      <path d="M64 60 C82 76 102 70 100 52 C86 48 72 52 64 60 Z" fill="url(#lily-petal)"/>
+      <path d="M60 56 C48 34 62 14 78 22 C76 38 68 48 60 56 Z" fill="url(#lily-petal)"/>
+    </g>
+    <path d="M58 56 L46 42 M60 55 L56 38 M63 57 L74 44" stroke="#cfc8e0" stroke-width="1.2"/>
+    <circle cx="46" cy="42" r="1.8" fill="#181520"/>
+    <circle cx="56" cy="38" r="1.8" fill="#181520"/>
+    <circle cx="74" cy="44" r="1.8" fill="#181520"/>
+    <circle cx="48" cy="84" r="2.6" fill="#dce4f2" stroke="#221e2e" stroke-width="0.8"/>
+    <circle cx="84" cy="34" r="2.2" fill="#dce4f2" stroke="#221e2e" stroke-width="0.8"/>
+  </svg>`,
+
+  "halftone-butterfly": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <defs>
+      <pattern id="bf-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.35" fill="#141414"/>
+      </pattern>
+    </defs>
+    <g stroke="#ffffff" stroke-width="8" stroke-linejoin="round" fill="#ffffff">
+      <path d="M58 54 C42 24 14 20 16 44 C18 60 38 64 56 62 Z"/>
+      <path d="M62 54 C78 24 106 20 104 44 C102 60 82 64 64 62 Z"/>
+      <path d="M57 63 C38 64 22 80 30 94 C38 104 54 90 58 72 Z"/>
+      <path d="M63 63 C82 64 98 80 90 94 C82 104 66 90 62 72 Z"/>
+    </g>
+    <g stroke="#141414" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M58 54 C42 24 14 20 16 44 C18 60 38 64 56 62 Z" fill="url(#bf-dots)"/>
+      <path d="M62 54 C78 24 106 20 104 44 C102 60 82 64 64 62 Z" fill="url(#bf-dots)"/>
+      <path d="M57 63 C38 64 22 80 30 94 C38 104 54 90 58 72 Z" fill="url(#bf-dots)"/>
+      <path d="M63 63 C82 64 98 80 90 94 C82 104 66 90 62 72 Z" fill="url(#bf-dots)"/>
+    </g>
+    <ellipse cx="34" cy="42" rx="7" ry="4" transform="rotate(-24 34 42)" fill="#ffffff" opacity="0.78"/>
+    <ellipse cx="86" cy="42" rx="7" ry="4" transform="rotate(24 86 42)" fill="#ffffff" opacity="0.78"/>
+    <ellipse cx="42" cy="80" rx="5" ry="3.5" fill="#ffffff" opacity="0.72"/>
+    <ellipse cx="78" cy="80" rx="5" ry="3.5" fill="#ffffff" opacity="0.72"/>
+    <rect x="58" y="44" width="4" height="34" rx="2" fill="#141414"/>
+    <path d="M59 44 Q50 30 44 28 M61 44 Q70 30 76 28" fill="none" stroke="#141414" stroke-width="1.4" stroke-linecap="round"/>
+  </svg>`,
+
+  "retro-camera": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <defs>
+      <pattern id="cam-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.3" fill="#161616"/>
+      </pattern>
+    </defs>
+    <g transform="rotate(6 60 60)">
+      <rect x="14" y="34" width="92" height="58" rx="9" fill="#ffffff" stroke="#ffffff" stroke-width="7"/>
+      <path d="M44 34 L50 23 L70 23 L76 34 Z" fill="#ffffff" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+      <rect x="16" y="36" width="88" height="54" rx="7" fill="#f4f4f4" stroke="#161616" stroke-width="1.8"/>
+      <path d="M45 36 L51 25 L69 25 L75 36 Z" fill="#ececec" stroke="#161616" stroke-width="1.8"/>
+      <rect x="16" y="48" width="88" height="42" rx="5" fill="url(#cam-dots)"/>
+      <rect x="24" y="30" width="12" height="6" rx="2" fill="#161616"/>
+      <rect x="54" y="29" width="12" height="6" rx="1.5" fill="#161616"/>
+      <circle cx="60" cy="64" r="22" fill="#ffffff" stroke="#161616" stroke-width="2.2"/>
+      <circle cx="60" cy="64" r="17" fill="#161616"/>
+      <circle cx="60" cy="64" r="11" fill="#2b2b2b" stroke="#dcdcdc" stroke-width="1.2"/>
+      <circle cx="55" cy="59" r="3" fill="#ffffff" opacity="0.75"/>
+      <!-- Pink flash bursts -->
+      <g fill="#ff4fa3" stroke="#ffffff" stroke-width="1.4">
+        <rect x="28" y="61" width="11" height="4.5" rx="2.2" transform="rotate(-8 28 61)"/>
+        <rect x="31" y="70" width="10" height="4.5" rx="2.2" transform="rotate(-38 31 70)"/>
+        <rect x="38" y="75" width="9" height="4.5" rx="2.2" transform="rotate(-72 38 75)"/>
+        <rect x="75" y="40" width="10" height="4.5" rx="2.2" transform="rotate(-78 75 40)"/>
+        <rect x="81" y="45" width="11" height="4.5" rx="2.2" transform="rotate(-38 81 45)"/>
+        <rect x="84" y="53" width="11" height="4.5" rx="2.2" transform="rotate(-6 84 53)"/>
+      </g>
+    </g>
+  </svg>`,
+
+  headphones: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <defs>
+      <pattern id="hp-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.4" fill="#141414"/>
+      </pattern>
+    </defs>
+    <g transform="rotate(14 60 60)">
+      <path d="M30 66 V50 C30 28 90 28 90 50 V66" fill="none" stroke="#f7efe9" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="36" cy="76" rx="16" ry="20" fill="#f7efe9"/>
+      <ellipse cx="84" cy="76" rx="16" ry="20" fill="#f7efe9"/>
+      <path d="M32 66 V50 C32 30 88 30 88 50 V66" fill="none" stroke="url(#hp-dots)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M32 66 V50 C32 30 88 30 88 50 V66" fill="none" stroke="#141414" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="37" cy="76" rx="12" ry="16" fill="url(#hp-dots)" stroke="#141414" stroke-width="1.6"/>
+      <ellipse cx="83" cy="76" rx="12" ry="16" fill="url(#hp-dots)" stroke="#141414" stroke-width="1.6"/>
+      <!-- Red squiggles inside arch -->
+      <path d="M44 54 L48 44 L51 52 L55 40 L58 49 L62 38" fill="none" stroke="#d92638" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M72 40 L74 46 L71 50 L74 56 L72 61" fill="none" stroke="#d92638" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Red stars on earcups -->
+      <polygon points="31,64 33,69 38,69 34,72 35,77 31,74 27,77 28,72 24,69 29,69" fill="#d92638"/>
+      <polygon points="35,80 36.5,84 41,84 37.5,86.5 38.5,90.5 35,88 31.5,90.5 32.5,86.5 29,84 33.5,84" fill="#d92638"/>
+      <polygon points="78,76 80,81 85,81 81,84 82.5,89 78,86 73.5,89 75,84 71,81 76,81" fill="#d92638"/>
+    </g>
+  </svg>`,
+
+  "halftone-bow": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <defs>
+      <pattern id="bow-dots" width="4" height="4" patternUnits="userSpaceOnUse">
+        <rect width="4" height="4" fill="#121212"/>
+        <circle cx="2" cy="2" r="1.15" fill="#ffffff"/>
+      </pattern>
+    </defs>
+    <g stroke="#ffffff" stroke-width="8" stroke-linejoin="round" fill="#ffffff">
+      <path d="M55 48 L22 96 L38 104 L59 54 Z"/>
+      <path d="M65 48 L98 96 L82 104 L61 54 Z"/>
+      <path d="M56 46 C34 22 14 26 16 44 C18 56 42 52 56 48 Z"/>
+      <path d="M64 46 C86 22 106 26 104 44 C102 56 78 52 64 48 Z"/>
+    </g>
+    <g stroke="#121212" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M55 48 L22 96 L38 104 L59 54 Z" fill="url(#bow-dots)"/>
+      <path d="M65 48 L98 96 L82 104 L61 54 Z" fill="url(#bow-dots)"/>
+      <path d="M56 46 C34 22 14 26 16 44 C18 56 42 52 56 48 Z" fill="url(#bow-dots)"/>
+      <path d="M64 46 C86 22 106 26 104 44 C102 56 78 52 64 48 Z" fill="url(#bow-dots)"/>
+      <rect x="53" y="40" width="14" height="14" rx="4" fill="#121212"/>
+    </g>
+  </svg>`,
+
+  saturn: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <defs>
+      <pattern id="saturn-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <rect width="4" height="4" fill="#ffffff"/>
+        <line x1="0" y1="0" x2="0" y2="4" stroke="#141414" stroke-width="2.1"/>
+      </pattern>
+    </defs>
+    <g transform="rotate(-24 60 60)">
+      <ellipse cx="60" cy="60" rx="52" ry="15" fill="none" stroke="#ffffff" stroke-width="12"/>
+      <circle cx="60" cy="60" r="29" fill="#ffffff"/>
+      <path d="M12 60 A48 13 0 0 1 108 60" fill="none" stroke="#141414" stroke-width="5"/>
+      <circle cx="60" cy="60" r="26" fill="url(#saturn-hatch)" stroke="#141414" stroke-width="1.8"/>
+      <path d="M35 64 A26 26 0 0 0 85 64 C76 74 44 74 35 64 Z" fill="#141414"/>
+      <path d="M12 60 A48 13 0 0 0 108 60" fill="none" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M16 60 A44 10 0 0 0 104 60" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="3 2"/>
+    </g>
+  </svg>`,
+};
+
+const stickerKinds: Array<{ id: StickerKind; label: string }> = [
+  { id: "gingham-bow", label: "Gingham Bow" },
+  { id: "chrome-stars", label: "Chrome Stars" },
+  { id: "vinyl", label: "Vinyl" },
+  { id: "dark-lily", label: "Dark Lily" },
+  { id: "halftone-butterfly", label: "Butterfly" },
+  { id: "retro-camera", label: "Camera" },
+  { id: "headphones", label: "Headphones" },
+  { id: "halftone-bow", label: "Satin Bow" },
+  { id: "saturn", label: "Saturn" },
 ];
+
+const stickerDataUrl = (kind: StickerKind) => {
+  const svg = CUSTOM_STICKER_SVGS[kind];
+  return svg ? `data:image/svg+xml;utf8,${encodeURIComponent(svg)}` : "";
+};
+
+const stickerDisplayName = (kind: StickerKind) =>
+  stickerKinds.find((item) => item.id === kind)?.label ?? kind;
 
 const newId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
@@ -165,14 +377,21 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
   const [fontSize, setFontSize] = useState(34);
   const [textBold, setTextBold] = useState(false);
   const [textItalic, setTextItalic] = useState(false);
-  const [previewRotation, setPreviewRotation] = useState(-18);
-  const [texture, setTexture] = useState("");
-  const [textures, setTextures] = useState<Record<CoverSide, string>>({ front: "", back: "" });
   const [saved, setSaved] = useState(false);
-  const [mobileView, setMobileView] = useState<"edit" | "preview">("edit");
 
   const selected = layers.find((layer) => layer.id === selectedId);
   const activeText = selected?.type === "text" ? selected : null;
+
+  useEffect(() => {
+    Object.keys(CUSTOM_STICKER_SVGS).forEach((key) => {
+      const uri = stickerDataUrl(key as StickerKind);
+      if (uri && !imageCacheRef.current.has(uri)) {
+        const img = new Image();
+        img.src = uri;
+        imageCacheRef.current.set(uri, img);
+      }
+    });
+  }, []);
 
   const snapshot = (): DesignSnapshot => ({
     base,
@@ -327,92 +546,26 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
     width: number,
     height: number,
   ) => {
-    const size = Math.min(width, height) * 0.1 * sticker.scale;
+    const customUri = stickerDataUrl(sticker.sticker);
+    if (!customUri) return;
+
+    const drawSize = Math.min(width, height) * 0.25 * sticker.scale;
+    let cached = imageCacheRef.current.get(customUri);
+    if (!cached) {
+      cached = new Image();
+      imageCacheRef.current.set(customUri, cached);
+      cached.onload = () => {
+        window.requestAnimationFrame(publishTexture);
+      };
+      cached.src = customUri;
+      return;
+    }
+    if (!cached.complete) return;
+
     ctx.save();
     ctx.translate(sticker.x * width, sticker.y * height);
     ctx.rotate((sticker.rotation * Math.PI) / 180);
-    ctx.strokeStyle = sticker.color;
-    ctx.fillStyle = sticker.color;
-    ctx.lineWidth = Math.max(2, size * 0.06);
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-
-    if (sticker.sticker === "heart") {
-      ctx.beginPath();
-      ctx.moveTo(0, size * 0.35);
-      ctx.bezierCurveTo(-size * 0.75, -size * 0.1, -size * 0.45, -size * 0.75, 0, -size * 0.35);
-      ctx.bezierCurveTo(size * 0.45, -size * 0.75, size * 0.75, -size * 0.1, 0, size * 0.35);
-      ctx.fill();
-    } else if (sticker.sticker === "star" || sticker.sticker === "sparkle") {
-      const points = sticker.sticker === "star" ? 5 : 4;
-      ctx.beginPath();
-      for (let index = 0; index < points * 2; index += 1) {
-        const radius = index % 2 === 0 ? size * 0.55 : size * 0.2;
-        const angle = -Math.PI / 2 + (Math.PI * index) / points;
-        const x = Math.cos(angle) * radius;
-        const y = Math.sin(angle) * radius;
-        if (index === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fill();
-    } else if (sticker.sticker === "flower") {
-      for (let petal = 0; petal < 6; petal += 1) {
-        const angle = (Math.PI * 2 * petal) / 6;
-        ctx.beginPath();
-        ctx.ellipse(
-          Math.cos(angle) * size * 0.28,
-          Math.sin(angle) * size * 0.28,
-          size * 0.2,
-          size * 0.32,
-          angle,
-          0,
-          Math.PI * 2,
-        );
-        ctx.fill();
-      }
-      ctx.fillStyle = "#f2bd68";
-      ctx.beginPath();
-      ctx.arc(0, 0, size * 0.16, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (sticker.sticker === "bow") {
-      ctx.beginPath();
-      ctx.ellipse(-size * 0.28, 0, size * 0.35, size * 0.22, -0.25, 0, Math.PI * 2);
-      ctx.ellipse(size * 0.28, 0, size * 0.35, size * 0.22, 0.25, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillRect(-size * 0.12, -size * 0.12, size * 0.24, size * 0.24);
-    } else if (sticker.sticker === "butterfly") {
-      ctx.beginPath();
-      ctx.ellipse(-size * 0.25, -size * 0.08, size * 0.28, size * 0.4, -0.35, 0, Math.PI * 2);
-      ctx.ellipse(size * 0.25, -size * 0.08, size * 0.28, size * 0.4, 0.35, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillRect(-size * 0.04, -size * 0.35, size * 0.08, size * 0.7);
-    } else if (sticker.sticker === "cloud") {
-      ctx.beginPath();
-      ctx.arc(-size * 0.28, 0, size * 0.28, Math.PI, 0);
-      ctx.arc(0, -size * 0.17, size * 0.36, Math.PI, 0);
-      ctx.arc(size * 0.32, 0, size * 0.26, Math.PI, 0);
-      ctx.lineTo(-size * 0.55, size * 0.2);
-      ctx.closePath();
-      ctx.fill();
-    } else if (sticker.sticker === "smile") {
-      ctx.beginPath();
-      ctx.arc(0, 0, size * 0.5, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, size * 0.02, size * 0.25, 0.15, Math.PI - 0.15);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(-size * 0.17, -size * 0.13, size * 0.04, 0, Math.PI * 2);
-      ctx.arc(size * 0.17, -size * 0.13, size * 0.04, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      ctx.beginPath();
-      ctx.moveTo(-size * 0.55, 0);
-      ctx.bezierCurveTo(-size * 0.3, -size * 0.45, -size * 0.08, size * 0.45, size * 0.15, 0);
-      ctx.bezierCurveTo(size * 0.34, -size * 0.4, size * 0.5, size * 0.2, size * 0.6, -size * 0.1);
-      ctx.stroke();
-    }
+    ctx.drawImage(cached, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
     ctx.restore();
   };
 
@@ -482,14 +635,15 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
         const size =
           layer.type === "text"
             ? Math.max(80, Math.min(260, layer.text.length * layer.size * 0.52)) * layer.scale
-            : Math.min(rect.width, rect.height) * 0.13 * layer.scale;
+            : Math.min(rect.width, rect.height) * 0.25 * layer.scale;
+        const halfH = layer.type === "sticker" ? size * 0.5 : size * 0.32;
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate((layer.rotation * Math.PI) / 180);
         ctx.strokeStyle = "#7d52bb";
         ctx.lineWidth = 1.5;
         ctx.setLineDash([5, 4]);
-        ctx.strokeRect(-size / 2 - 8, -size * 0.32 - 8, size + 16, size * 0.64 + 16);
+        ctx.strokeRect(-size / 2 - 8, -halfH - 8, size + 16, halfH * 2 + 16);
         ctx.restore();
       }
     });
@@ -500,8 +654,6 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
   const publishTexture = () => {
     const nextTexture = renderCanvas(layersRef.current, null, false, true);
     if (!nextTexture) return;
-    setTexture(nextTexture);
-    setTextures((current) => ({ ...current, [side]: nextTexture }));
     onTextureChange(nextTexture, baseCoverId(base), side);
     renderCanvas();
   };
@@ -548,7 +700,6 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
     setFuture([]);
     setSelectedId(null);
     setTool("select");
-    setPreviewRotation(nextSide === "back" ? 162 : -18);
   };
 
   const uploadCoverImage = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -607,7 +758,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
         if (layer.points.some((item) => Math.hypot(item.x - point.x, item.y - point.y) < 0.035))
           return layer;
       } else {
-        const reach = layer.type === "text" ? 0.24 * layer.scale : 0.1 * layer.scale;
+        const reach = layer.type === "text" ? 0.24 * layer.scale : 0.14 * layer.scale;
         if (Math.abs(layer.x - point.x) < reach && Math.abs(layer.y - point.y) < reach)
           return layer;
       }
@@ -743,7 +894,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
     setTool("select");
   };
 
-  const mutateSelected = (updates: Partial<TextLayer & StickerLayer>) => {
+  const mutateSelected = (updates: Partial<TextLayer> | Partial<StickerLayer>) => {
     if (!selectedId) return;
     commitLayers(
       layersRef.current.map((layer) =>
@@ -969,22 +1120,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
           </div>
         </header>
 
-        <div className="customizer-mobile-tabs">
-          <button
-            className={mobileView === "edit" ? "active" : ""}
-            onClick={() => setMobileView("edit")}
-          >
-            2D Editor
-          </button>
-          <button
-            className={mobileView === "preview" ? "active" : ""}
-            onClick={() => setMobileView("preview")}
-          >
-            3D Preview
-          </button>
-        </div>
-
-        <div className={`customizer-grid mobile-${mobileView}`}>
+        <div className="customizer-grid">
           <aside className="customizer-tools">
             <section>
               <h3>Editing side</h3>
@@ -1200,11 +1336,12 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                 {stickerKinds.map((sticker) => (
                   <button
                     key={sticker.id}
+                    className="is-art-sticker"
                     onClick={() => addSticker(sticker.id)}
                     aria-label={`Add ${sticker.label} sticker`}
+                    title={sticker.label}
                   >
-                    <span>{sticker.mark}</span>
-                    <small>{sticker.label}</small>
+                    <img src={stickerDataUrl(sticker.id)} alt="" className="sticker-thumb" />
                   </button>
                 ))}
               </div>
@@ -1244,51 +1381,9 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                 </div>
               </div>
             </div>
-            <p className="workspace-hint">
-              Editing the {side} cover. Draw directly or layer text and stickers over your photo.
-            </p>
           </main>
 
           <aside className="customizer-preview-panel">
-            <section className="live-cover-preview">
-              <div className="preview-panel-heading">
-                <span>Live 3D preview</span>
-                <b>Front + back</b>
-              </div>
-              <div className="custom-mini-stage">
-                <div
-                  className="custom-mini-diary"
-                  style={{ transform: `rotateX(-8deg) rotateY(${previewRotation}deg)` }}
-                >
-                  <div className="custom-mini-front">
-                    {(textures.front || (side === "front" ? texture : "")) && (
-                      <img src={textures.front || texture} alt="" />
-                    )}
-                  </div>
-                  <div className="custom-mini-back">
-                    {textures.back && <img src={textures.back} alt="" />}
-                  </div>
-                  <div className="custom-mini-edge" />
-                  <div className="custom-mini-bottom" />
-                  <div className="custom-mini-rings">
-                    {Array.from({ length: 10 }).map((_, index) => (
-                      <i key={index} />
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <label className="preview-rotation">
-                Rotate preview
-                <input
-                  type="range"
-                  min="-180"
-                  max="180"
-                  value={previewRotation}
-                  onChange={(event) => setPreviewRotation(Number(event.target.value))}
-                />
-              </label>
-            </section>
-
             <section className="layer-panel">
               <div className="layer-heading">
                 <h3>
@@ -1310,7 +1405,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                         {layer.type === "text"
                           ? layer.text
                           : layer.type === "sticker"
-                            ? layer.sticker
+                            ? stickerDisplayName(layer.sticker)
                             : `${layer.tool} stroke`}
                       </span>
                       <small>{layer.type}</small>

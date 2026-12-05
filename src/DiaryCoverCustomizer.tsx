@@ -7,8 +7,8 @@ import {
   Copy,
   Download,
   Eraser,
-  Italic,
   ImagePlus,
+  Italic,
   Layers3,
   MousePointer2,
   PenLine,
@@ -16,7 +16,7 @@ import {
   Redo2,
   RotateCcw,
   Save,
-  Sparkles,
+  SlidersHorizontal,
   Trash2,
   Type,
   Undo2,
@@ -241,7 +241,6 @@ const CUSTOM_STICKER_SVGS: Partial<Record<StickerKind, string>> = {
       <circle cx="60" cy="64" r="17" fill="#161616"/>
       <circle cx="60" cy="64" r="11" fill="#2b2b2b" stroke="#dcdcdc" stroke-width="1.2"/>
       <circle cx="55" cy="59" r="3" fill="#ffffff" opacity="0.75"/>
-      <!-- Pink flash bursts -->
       <g fill="#ff4fa3" stroke="#ffffff" stroke-width="1.4">
         <rect x="28" y="61" width="11" height="4.5" rx="2.2" transform="rotate(-8 28 61)"/>
         <rect x="31" y="70" width="10" height="4.5" rx="2.2" transform="rotate(-38 31 70)"/>
@@ -267,10 +266,8 @@ const CUSTOM_STICKER_SVGS: Partial<Record<StickerKind, string>> = {
       <path d="M32 66 V50 C32 30 88 30 88 50 V66" fill="none" stroke="#141414" stroke-width="1.6" stroke-linecap="round"/>
       <ellipse cx="37" cy="76" rx="12" ry="16" fill="url(#hp-dots)" stroke="#141414" stroke-width="1.6"/>
       <ellipse cx="83" cy="76" rx="12" ry="16" fill="url(#hp-dots)" stroke="#141414" stroke-width="1.6"/>
-      <!-- Red squiggles inside arch -->
       <path d="M44 54 L48 44 L51 52 L55 40 L58 49 L62 38" fill="none" stroke="#d92638" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M72 40 L74 46 L71 50 L74 56 L72 61" fill="none" stroke="#d92638" stroke-width="1.8" stroke-linecap="round"/>
-      <!-- Red stars on earcups -->
       <polygon points="31,64 33,69 38,69 34,72 35,77 31,74 27,77 28,72 24,69 29,69" fill="#d92638"/>
       <polygon points="35,80 36.5,84 41,84 37.5,86.5 38.5,90.5 35,88 31.5,90.5 32.5,86.5 29,84 33.5,84" fill="#d92638"/>
       <polygon points="78,76 80,81 85,81 81,84 82.5,89 78,86 73.5,89 75,84 71,81 76,81" fill="#d92638"/>
@@ -378,6 +375,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
   const [textBold, setTextBold] = useState(false);
   const [textItalic, setTextItalic] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [mobileTab, setMobileTab] = useState<"edit" | "layers">("edit");
 
   const selected = layers.find((layer) => layer.id === selectedId);
   const activeText = selected?.type === "text" ? selected : null;
@@ -525,7 +523,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
       image.src = sourceImage.src;
       return;
     }
-    if (!cached.complete) return;
+    if (!cached.complete || !cached.naturalWidth || !cached.naturalHeight) return;
 
     const fitScale =
       sourceImage.fit === "cover"
@@ -663,7 +661,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
     renderCanvas(layers);
     const frame = window.requestAnimationFrame(publishTexture);
     return () => window.cancelAnimationFrame(frame);
-  }, [layers, base, coverImage, side]);
+  }, [layers, base, coverImage, side, selectedId]);
 
   useEffect(() => {
     if (!open) return;
@@ -672,6 +670,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
     if (!canvas || !wrapper) return;
     const resize = () => {
       const rect = wrapper.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       const ratio = window.devicePixelRatio || 1;
       canvas.width = Math.max(1, Math.round(rect.width * ratio));
       canvas.height = Math.max(1, Math.round(rect.height * ratio));
@@ -681,7 +680,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
     observer.observe(wrapper);
     resize();
     return () => observer.disconnect();
-  }, [open]);
+  }, [open, mobileTab]);
 
   const switchBase = (nextBase: BaseCover) => {
     pushHistory();
@@ -1082,105 +1081,192 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
       designs.back.image,
     );
     renderCanvas();
-    const payload: CustomDesignPayload = {
+    onFinish({
       texture: frontTexture,
       frontTexture,
       backTexture,
       serialized: JSON.stringify(designs),
       baseCoverId: baseCoverId(designs.front.base),
       savedAt: Date.now(),
-    };
-    onFinish(payload);
+    });
   };
 
   if (!open) return null;
 
   return (
     <div
-      className="customizer-overlay"
+      className="fixed inset-0 z-60 flex items-center justify-center bg-[#1b122a]/55 p-0 backdrop-blur-sm sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Design your own diary cover"
     >
-      <div className="customizer-shell">
-        <header className="customizer-header">
+      <div className="animate-customizer-in grid h-full w-full max-w-[1360px] grid-rows-[auto_auto_1fr_auto] overflow-hidden bg-[#fff9f7] shadow-[0_28px_80px_rgba(24,14,40,0.34)] sm:h-[92vh] sm:rounded-3xl sm:border sm:border-white/75 lg:grid-rows-[auto_1fr_auto]">
+        {/* Header */}
+        <header className="flex items-center justify-between border-b border-[#e9dee9] bg-white px-4 py-3 sm:px-6 sm:py-3.5">
           <div>
-            <p>
-              <Sparkles size={13} /> Cover Studio
+            <p className="mb-0.5 text-[10px] font-bold tracking-[1.4px] text-[#8055c6] uppercase">
+              Cover Studio
             </p>
-            <h2>Design Your Own Diary</h2>
+            <h2 className="m-0 font-serif text-xl font-normal text-[#24183f] sm:text-2xl">
+              Design Your Own Diary
+            </h2>
           </div>
-          <div className="customizer-header-actions">
-            <button onClick={loadSaved}>
-              <Save size={15} /> Load saved
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={loadSaved}
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-[#e3d8e4] bg-white px-3 text-xs font-bold text-[#24183f] transition hover:bg-[#faf5fc]"
+            >
+              <Save size={15} />
+              <span className="hidden sm:inline">Load saved</span>
             </button>
-            <button className="customizer-close" onClick={onClose} aria-label="Close customizer">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close customizer"
+              className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-[#e9dee9] bg-white text-[#24183f] transition hover:bg-[#f9e5eb]"
+            >
               <X size={20} />
             </button>
           </div>
         </header>
 
-        <div className="customizer-grid">
-          <aside className="customizer-tools">
-            <section>
-              <h3>Editing side</h3>
-              <div className="cover-side-switch" role="group" aria-label="Choose cover side">
+        {/* Mobile Edit / Layers Switcher */}
+        <div className="grid grid-cols-2 gap-1.5 border-b border-[#e9dee9] bg-white p-2 lg:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileTab("edit")}
+            className={`flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-lg text-xs font-bold transition ${
+              mobileTab === "edit"
+                ? "bg-[#eee3f7] text-[#8055c6]"
+                : "text-[#7e7283] hover:bg-[#faf5fc]"
+            }`}
+          >
+            <SlidersHorizontal size={14} /> Canvas &amp; Tools
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab("layers")}
+            className={`flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-lg text-xs font-bold transition ${
+              mobileTab === "layers"
+                ? "bg-[#eee3f7] text-[#8055c6]"
+                : "text-[#7e7283] hover:bg-[#faf5fc]"
+            }`}
+          >
+            <Layers3 size={14} /> Layers ({layers.length})
+          </button>
+        </div>
+
+        {/* Main 3-Column Studio Grid */}
+        <div className="grid min-h-0 grid-cols-1 overflow-y-auto bg-[#f6eff7] lg:grid-cols-[265px_minmax(0,1fr)_285px] lg:overflow-hidden">
+          {/* Left Tools Sidebar */}
+          <aside
+            className={`order-2 border-t border-[#e9dee9] bg-[#fffdfc] px-4 pt-2 pb-6 lg:order-1 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-r lg:border-[#eadfea] ${
+              mobileTab === "layers" ? "hidden lg:block" : "block"
+            }`}
+          >
+            <section className="border-b border-[#eee5ee] py-3.5">
+              <h3 className="mb-2.5 text-[11px] font-bold tracking-[1px] text-[#74697a] uppercase">
+                Editing side
+              </h3>
+              <div
+                className="grid grid-cols-2 gap-1 rounded-xl border border-[#e4d8e5] bg-[#f7f1f8] p-1"
+                role="group"
+                aria-label="Choose cover side"
+              >
                 <button
-                  className={side === "front" ? "active" : ""}
+                  type="button"
                   onClick={() => switchSide("front")}
+                  className={`min-h-[34px] cursor-pointer rounded-lg text-xs font-bold transition ${
+                    side === "front"
+                      ? "bg-white text-[#8055c6] shadow-sm"
+                      : "text-[#74697a] hover:text-[#24183f]"
+                  }`}
                 >
                   Front cover
                 </button>
                 <button
-                  className={side === "back" ? "active" : ""}
+                  type="button"
                   onClick={() => switchSide("back")}
+                  className={`min-h-[34px] cursor-pointer rounded-lg text-xs font-bold transition ${
+                    side === "back"
+                      ? "bg-white text-[#8055c6] shadow-sm"
+                      : "text-[#74697a] hover:text-[#24183f]"
+                  }`}
                 >
                   Back cover
                 </button>
               </div>
             </section>
 
-            <section>
-              <h3>Base cover</h3>
-              <div className="base-options">
+            <section className="border-b border-[#eee5ee] py-3.5">
+              <h3 className="mb-2.5 text-[11px] font-bold tracking-[1px] text-[#74697a] uppercase">
+                Base cover
+              </h3>
+              <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-1">
                 {bases.map((item) => (
                   <button
                     key={item.id}
-                    className={base === item.id ? "active" : ""}
+                    type="button"
                     onClick={() => switchBase(item.id)}
+                    className={`grid min-h-[38px] w-full cursor-pointer grid-cols-[22px_1fr_15px] items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition ${
+                      base === item.id
+                        ? "border-[#dbc8ed] bg-[#f6effb] font-bold text-[#8055c6]"
+                        : "border-transparent hover:bg-[#f6effb]/70"
+                    }`}
                   >
-                    <i style={{ background: item.color }} />
-                    <span>{item.label}</span>
+                    <i
+                      className="h-5 w-5 rounded-md border border-[#4b2f59]/15"
+                      style={{ background: item.color }}
+                    />
+                    <span className="truncate">{item.label}</span>
                     {base === item.id && <Check size={13} />}
                   </button>
                 ))}
               </div>
             </section>
 
-            <section>
-              <h3>Cover photo</h3>
-              <label className="cover-image-upload">
+            <section className="border-b border-[#eee5ee] py-3.5">
+              <h3 className="mb-2.5 text-[11px] font-bold tracking-[1px] text-[#74697a] uppercase">
+                Cover photo
+              </h3>
+              <label className="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#b99ad5] bg-[#faf5fc] px-3 text-xs font-bold text-[#8055c6] transition hover:border-[#8055c6] hover:bg-[#f4eafa]">
                 <ImagePlus size={16} />
                 <span>{coverImage ? "Replace image" : "Upload from device"}</span>
-                <input type="file" accept="image/*" onChange={uploadCoverImage} />
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={uploadCoverImage}
+                  className="sr-only"
+                />
               </label>
               {coverImage && (
-                <div className="cover-image-controls">
-                  <div className="image-fit-options">
+                <div className="mt-2.5 grid gap-2.5">
+                  <div className="grid grid-cols-2 gap-1 rounded-xl border border-[#e4d8e5] bg-[#f7f1f8] p-1">
                     <button
-                      className={coverImage.fit === "cover" ? "active" : ""}
+                      type="button"
                       onClick={() => mutateCoverImage({ fit: "cover" })}
+                      className={`min-h-[32px] cursor-pointer rounded-lg text-xs font-bold ${
+                        coverImage.fit === "cover"
+                          ? "bg-white text-[#8055c6] shadow-sm"
+                          : "text-[#74697a]"
+                      }`}
                     >
                       Fill cover
                     </button>
                     <button
-                      className={coverImage.fit === "contain" ? "active" : ""}
+                      type="button"
                       onClick={() => mutateCoverImage({ fit: "contain" })}
+                      className={`min-h-[32px] cursor-pointer rounded-lg text-xs font-bold ${
+                        coverImage.fit === "contain"
+                          ? "bg-white text-[#8055c6] shadow-sm"
+                          : "text-[#74697a]"
+                      }`}
                     >
                       Fit image
                     </button>
                   </div>
-                  <label>
+                  <label className="grid grid-cols-[1fr_auto] gap-1 text-[11px] font-semibold text-[#776d7c]">
                     Zoom <output>{Math.round(coverImage.scale * 100)}%</output>
                     <input
                       type="range"
@@ -1188,10 +1274,11 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                       max="2.5"
                       step="0.01"
                       value={coverImage.scale}
-                      onChange={(event) => mutateCoverImage({ scale: Number(event.target.value) })}
+                      onChange={(e) => mutateCoverImage({ scale: Number(e.target.value) })}
+                      className="col-span-2 w-full"
                     />
                   </label>
-                  <label>
+                  <label className="grid grid-cols-[1fr_auto] gap-1 text-[11px] font-semibold text-[#776d7c]">
                     Move left / right
                     <input
                       type="range"
@@ -1199,10 +1286,11 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                       max="1"
                       step="0.01"
                       value={coverImage.x}
-                      onChange={(event) => mutateCoverImage({ x: Number(event.target.value) })}
+                      onChange={(e) => mutateCoverImage({ x: Number(e.target.value) })}
+                      className="col-span-2 w-full"
                     />
                   </label>
-                  <label>
+                  <label className="grid grid-cols-[1fr_auto] gap-1 text-[11px] font-semibold text-[#776d7c]">
                     Move up / down
                     <input
                       type="range"
@@ -1210,93 +1298,121 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                       max="1"
                       step="0.01"
                       value={coverImage.y}
-                      onChange={(event) => mutateCoverImage({ y: Number(event.target.value) })}
+                      onChange={(e) => mutateCoverImage({ y: Number(e.target.value) })}
+                      className="col-span-2 w-full"
                     />
                   </label>
-                  <label>
+                  <label className="grid grid-cols-[1fr_auto] gap-1 text-[11px] font-semibold text-[#776d7c]">
                     Rotate <output>{coverImage.rotation}°</output>
                     <input
                       type="range"
                       min="-180"
                       max="180"
                       value={coverImage.rotation}
-                      onChange={(event) =>
-                        mutateCoverImage({ rotation: Number(event.target.value) })
-                      }
+                      onChange={(e) => mutateCoverImage({ rotation: Number(e.target.value) })}
+                      className="col-span-2 w-full"
                     />
                   </label>
-                  <button className="remove-cover-image" onClick={removeCoverImage}>
+                  <button
+                    type="button"
+                    onClick={removeCoverImage}
+                    className="flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#ead8df] bg-white text-xs font-bold text-[#a04d69] hover:bg-[#fff5f8]"
+                  >
                     <Trash2 size={13} /> Remove image
                   </button>
                 </div>
               )}
             </section>
 
-            <section>
-              <h3>Draw</h3>
-              <div className="editor-tool-row">
-                {[
-                  ["select", MousePointer2, "Select"],
-                  ["pen", PenLine, "Pen"],
-                  ["pencil", Pencil, "Pencil"],
-                  ["eraser", Eraser, "Eraser"],
-                ].map(([id, Icon, label]) => (
+            <section className="border-b border-[#eee5ee] py-3.5">
+              <h3 className="mb-2.5 text-[11px] font-bold tracking-[1px] text-[#74697a] uppercase">
+                Draw
+              </h3>
+              <div className="grid grid-cols-4 gap-1.5">
+                {(
+                  [
+                    ["select", MousePointer2, "Select"],
+                    ["pen", PenLine, "Pen"],
+                    ["pencil", Pencil, "Pencil"],
+                    ["eraser", Eraser, "Eraser"],
+                  ] as const
+                ).map(([id, Icon, label]) => (
                   <button
-                    key={id as string}
-                    className={tool === id ? "active" : ""}
-                    onClick={() => setTool(id as EditorTool)}
+                    key={id}
+                    type="button"
+                    onClick={() => setTool(id)}
                     aria-label={`${label} tool`}
+                    className={`flex min-h-[52px] cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border text-[11px] font-semibold transition ${
+                      tool === id
+                        ? "border-[#b998db] bg-[#efe4f8] text-[#8055c6]"
+                        : "border-[#e8dde8] bg-white text-[#756a7a] hover:bg-[#faf5fc]"
+                    }`}
                   >
                     <Icon size={16} />
-                    <small>{label as string}</small>
+                    <span>{label}</span>
                   </button>
                 ))}
               </div>
-              <div className="editor-palette">
+
+              <div className="my-3 flex flex-wrap items-center gap-2">
                 {palette.map((ink) => (
                   <button
                     key={ink}
-                    className={color === ink ? "active" : ""}
-                    style={{ background: ink }}
+                    type="button"
                     onClick={() => chooseColor(ink)}
                     aria-label={`Use ${ink}`}
+                    style={{ background: ink }}
+                    className={`h-6 w-6 cursor-pointer rounded-full border-2 border-white shadow-[0_0_0_1px_#d9cfda] transition ${
+                      color === ink ? "scale-110 ring-2 ring-[#8055c6]" : ""
+                    }`}
                   />
                 ))}
-                <label>
+                <label
+                  className="relative h-6 w-6 cursor-pointer overflow-hidden rounded-full border-2 border-white shadow-[0_0_0_1px_#d9cfda]"
+                  style={{
+                    background: "conic-gradient(#e58baa, #9b72d2, #5c87c8, #64936c, #e58baa)",
+                  }}
+                >
                   <input
                     type="color"
                     value={color}
-                    onChange={(event) => chooseColor(event.target.value)}
+                    onChange={(e) => chooseColor(e.target.value)}
+                    className="sr-only"
                   />
-                  <i style={{ background: color }} />
+                  <i className="absolute inset-1.5 rounded-full" style={{ background: color }} />
                 </label>
               </div>
-              <label className="editor-range">
+
+              <label className="grid grid-cols-[1fr_auto] gap-1.5 text-[11px] font-semibold text-[#776d7c]">
                 Brush size <output>{brushSize}px</output>
                 <input
                   type="range"
                   min="1"
                   max="24"
                   value={brushSize}
-                  onChange={(event) => setBrushSize(Number(event.target.value))}
+                  onChange={(e) => setBrushSize(Number(e.target.value))}
+                  className="col-span-2 w-full"
                 />
               </label>
             </section>
 
-            <section>
-              <h3>Add text</h3>
+            <section className="border-b border-[#eee5ee] py-3.5">
+              <h3 className="mb-2.5 text-[11px] font-bold tracking-[1px] text-[#74697a] uppercase">
+                Add text
+              </h3>
               <input
-                className="editor-text-input"
                 value={textDraft}
-                onChange={(event) => setTextDraft(event.target.value)}
+                onChange={(e) => setTextDraft(e.target.value)}
                 placeholder="Name, quote or message"
                 maxLength={55}
+                className="w-full rounded-lg border border-[#e3d7e4] bg-white px-2.5 py-2 text-xs text-[#24183f]"
               />
-              <div className="text-options">
+              <div className="my-2 grid grid-cols-[1fr_50px_32px_32px] gap-1">
                 <select
                   value={activeText?.font ?? font}
-                  onChange={(event) => chooseFont(event.target.value)}
+                  onChange={(e) => chooseFont(e.target.value)}
                   aria-label="Font family"
+                  className="h-8 min-w-0 rounded-lg border border-[#e4d9e5] bg-white px-1.5 text-xs"
                 >
                   <option value={'"DM Serif Display", serif'}>Elegant serif</option>
                   <option value={'"Caveat", cursive'}>Handwritten</option>
@@ -1307,69 +1423,127 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                   min="14"
                   max="72"
                   value={activeText?.size ?? fontSize}
-                  onChange={(event) => chooseFontSize(Number(event.target.value))}
+                  onChange={(e) => chooseFontSize(Number(e.target.value))}
                   aria-label="Font size"
+                  className="h-8 min-w-0 rounded-lg border border-[#e4d9e5] bg-white px-1.5 text-center text-xs"
                 />
                 <button
-                  className={(activeText?.bold ?? textBold) ? "active" : ""}
+                  type="button"
                   onClick={toggleBold}
                   aria-label="Bold"
+                  className={`grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e4d9e5] ${
+                    (activeText?.bold ?? textBold)
+                      ? "bg-[#eee2f8] text-[#8055c6]"
+                      : "bg-white text-[#24183f]"
+                  }`}
                 >
                   <Bold size={15} />
                 </button>
                 <button
-                  className={(activeText?.italic ?? textItalic) ? "active" : ""}
+                  type="button"
                   onClick={toggleItalic}
                   aria-label="Italic"
+                  className={`grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e4d9e5] ${
+                    (activeText?.italic ?? textItalic)
+                      ? "bg-[#eee2f8] text-[#8055c6]"
+                      : "bg-white text-[#24183f]"
+                  }`}
                 >
                   <Italic size={15} />
                 </button>
               </div>
-              <button className="add-layer-button" onClick={addText} disabled={!textDraft.trim()}>
+              <button
+                type="button"
+                onClick={addText}
+                disabled={!textDraft.trim()}
+                className="flex min-h-[36px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#24183f] text-xs font-bold text-white transition hover:bg-[#382652] disabled:cursor-not-allowed disabled:opacity-40"
+              >
                 <Type size={14} /> Add text
               </button>
             </section>
 
-            <section>
-              <h3>Stickers</h3>
-              <div className="sticker-library">
+            <section className="py-3.5">
+              <h3 className="mb-2.5 text-[11px] font-bold tracking-[1px] text-[#74697a] uppercase">
+                Stickers
+              </h3>
+              <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-3">
                 {stickerKinds.map((sticker) => (
                   <button
                     key={sticker.id}
-                    className="is-art-sticker"
+                    type="button"
                     onClick={() => addSticker(sticker.id)}
                     aria-label={`Add ${sticker.label} sticker`}
                     title={sticker.label}
+                    className="flex min-h-[58px] cursor-pointer items-center justify-center rounded-xl border border-[#dac8ec] bg-gradient-to-br from-[#f3ebfa] to-[#e7daf4] p-1.5 transition hover:-translate-y-0.5 hover:border-[#9e74d4] hover:shadow-md"
                   >
-                    <img src={stickerDataUrl(sticker.id)} alt="" className="sticker-thumb" />
+                    <img
+                      src={stickerDataUrl(sticker.id)}
+                      alt=""
+                      className="h-10 w-10 object-contain drop-shadow-sm"
+                    />
                   </button>
                 ))}
               </div>
             </section>
           </aside>
 
-          <main className="cover-workspace">
-            <div className="workspace-topline">
-              <div>
-                <button onClick={undo} disabled={!history.length} aria-label="Undo">
+          {/* Center Interactive Cover Canvas */}
+          <main
+            className={`order-1 flex min-h-0 min-w-0 flex-col items-center px-4 pt-3 pb-5 lg:order-2 lg:overflow-auto lg:px-6 ${
+              mobileTab === "layers" ? "hidden lg:flex" : "flex"
+            }`}
+          >
+            <div className="flex min-h-[38px] w-full items-center justify-between text-xs text-[#837787]">
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={undo}
+                  disabled={!history.length}
+                  aria-label="Undo"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#e2d6e4] bg-white disabled:cursor-not-allowed disabled:opacity-30"
+                >
                   <Undo2 size={16} />
                 </button>
-                <button onClick={redo} disabled={!future.length} aria-label="Redo">
+                <button
+                  type="button"
+                  onClick={redo}
+                  disabled={!future.length}
+                  aria-label="Redo"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#e2d6e4] bg-white disabled:cursor-not-allowed disabled:opacity-30"
+                >
                   <Redo2 size={16} />
                 </button>
               </div>
-              <button onClick={clearArtwork} disabled={!layers.length}>
+              <span className="hidden text-[11px] font-medium text-[#7c6d88] sm:inline">
+                Editing {side} cover
+              </span>
+              <button
+                type="button"
+                onClick={clearArtwork}
+                disabled={!layers.length}
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[#e2d6e4] bg-white px-2.5 text-xs font-semibold text-[#24183f] disabled:cursor-not-allowed disabled:opacity-30"
+              >
                 <Trash2 size={14} /> Clear
               </button>
             </div>
-            <div className="cover-canvas-stage">
-              <div className="cover-editor-book">
-                <div className="cover-editor-binding" aria-hidden="true">
+
+            <div className="my-3 flex w-full max-w-[440px] flex-1 items-center justify-center lg:my-auto lg:max-w-[460px]">
+              <div className="relative aspect-[330/375] w-full max-w-[310px] sm:max-w-[370px] lg:max-w-[410px]">
+                <div
+                  className="pointer-events-none absolute -top-2 right-[5%] left-[5%] z-10 flex h-7 justify-between"
+                  aria-hidden="true"
+                >
                   {Array.from({ length: 12 }).map((_, index) => (
-                    <i key={index} />
+                    <i
+                      key={index}
+                      className="h-6 w-2 rounded-full border-2 border-[#474548] border-l-[#777477] shadow-sm"
+                    />
                   ))}
                 </div>
-                <div className="cover-canvas-wrap" ref={wrapRef}>
+                <div
+                  ref={wrapRef}
+                  className="relative h-full w-full overflow-hidden rounded-md bg-[#fffaf3] shadow-[18px_24px_32px_rgba(52,31,64,0.18)]"
+                >
                   <canvas
                     ref={canvasRef}
                     aria-label="Interactive diary front cover design canvas"
@@ -1377,69 +1551,83 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                     onPointerMove={pointerMove}
                     onPointerUp={pointerUp}
                     onPointerCancel={pointerUp}
+                    className="block h-full w-full cursor-crosshair touch-none select-none"
                   />
                 </div>
               </div>
             </div>
           </main>
 
-          <aside className="customizer-preview-panel">
-            <section className="layer-panel">
-              <div className="layer-heading">
-                <h3>
+          {/* Right Layers Panel */}
+          <aside
+            className={`order-3 border-[#eadfea] bg-[#fffdfc] p-4 lg:min-h-0 lg:overflow-y-auto lg:border-l ${
+              mobileTab === "edit" ? "hidden lg:block" : "block"
+            }`}
+          >
+            <section className="rounded-2xl border border-[#e8dde9] bg-white p-3.5">
+              <div className="flex items-center justify-between">
+                <h3 className="flex items-center gap-1.5 text-[11px] font-bold tracking-[1px] text-[#74697a] uppercase">
                   <Layers3 size={15} /> Layers
                 </h3>
-                <span>{layers.length}</span>
+                <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#f0e5f8] px-1.5 text-[11px] font-bold text-[#8055c6]">
+                  {layers.length}
+                </span>
               </div>
               {layers.length === 0 ? (
-                <p className="empty-layers">Draw, add text, or choose a sticker to begin.</p>
+                <p className="mt-3 text-xs leading-relaxed text-[#948997]">
+                  Draw, add text, or choose a sticker to begin.
+                </p>
               ) : (
-                <div className="layer-list">
+                <div className="mt-2.5 grid max-h-[150px] gap-1.5 overflow-y-auto">
                   {[...layers].reverse().map((layer) => (
                     <button
                       key={layer.id}
-                      className={selectedId === layer.id ? "active" : ""}
+                      type="button"
                       onClick={() => selectLayer(layer)}
+                      className={`flex w-full cursor-pointer items-center justify-between rounded-lg border px-2.5 py-2 text-left text-xs transition ${
+                        selectedId === layer.id
+                          ? "border-[#cfb4e8] bg-[#f2e8f9] font-semibold"
+                          : "border-transparent bg-[#faf7fa] hover:bg-[#f5eff8]"
+                      }`}
                     >
-                      <span>
+                      <span className="truncate pr-2">
                         {layer.type === "text"
                           ? layer.text
                           : layer.type === "sticker"
                             ? stickerDisplayName(layer.sticker)
                             : `${layer.tool} stroke`}
                       </span>
-                      <small>{layer.type}</small>
+                      <small className="text-[10px] tracking-wider text-[#978c99] uppercase">
+                        {layer.type}
+                      </small>
                     </button>
                   ))}
                 </div>
               )}
+
               {selected && (
-                <div className="selected-layer-controls">
+                <div className="mt-3 grid gap-2.5 border-t border-[#eee5ef] pt-3">
                   {selected.type !== "stroke" && (
                     <>
-                      <label>
-                        Size{" "}
+                      <label className="grid grid-cols-[46px_1fr] items-center text-[11px] text-[#776c7c]">
+                        Size
                         <input
                           type="range"
                           min="0.45"
                           max="2.3"
                           step="0.05"
                           value={selected.scale}
-                          onChange={(event) =>
-                            mutateSelected({ scale: Number(event.target.value) })
-                          }
+                          onChange={(e) => mutateSelected({ scale: Number(e.target.value) })}
                         />
                       </label>
-                      <label>
-                        Rotate{" "}
+                      <label className="grid grid-cols-[46px_1fr] items-center text-[11px] text-[#776c7c]">
+                        Rotate
                         <input
                           type="range"
                           min="-180"
                           max="180"
                           value={selected.rotation}
-                          onChange={(event) =>
-                            mutateSelected({ rotation: Number(event.target.value) })
-                          }
+                          onChange={(e) => mutateSelected({ rotation: Number(e.target.value) })}
                         />
                       </label>
                     </>
@@ -1447,25 +1635,43 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                   {selected.type === "text" && (
                     <input
                       value={selected.text}
-                      onChange={(event) => mutateSelected({ text: event.target.value })}
+                      onChange={(e) => mutateSelected({ text: e.target.value })}
                       aria-label="Edit selected text"
+                      className="w-full rounded-lg border border-[#e3d7e4] bg-white px-2.5 py-1.5 text-xs"
                     />
                   )}
-                  <div>
-                    <button onClick={() => moveLayer("up")} aria-label="Bring forward">
+                  <div className="grid grid-cols-4 gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => moveLayer("up")}
+                      aria-label="Bring forward"
+                      className="grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e5dae6] bg-white hover:bg-[#faf5fc]"
+                    >
                       <ArrowUp size={14} />
                     </button>
-                    <button onClick={() => moveLayer("down")} aria-label="Send backward">
+                    <button
+                      type="button"
+                      onClick={() => moveLayer("down")}
+                      aria-label="Send backward"
+                      className="grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e5dae6] bg-white hover:bg-[#faf5fc]"
+                    >
                       <ArrowDown size={14} />
                     </button>
                     <button
+                      type="button"
                       onClick={duplicateSelected}
                       disabled={selected.type === "stroke"}
                       aria-label="Duplicate"
+                      className="grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e5dae6] bg-white hover:bg-[#faf5fc] disabled:cursor-not-allowed disabled:opacity-35"
                     >
                       <Copy size={14} />
                     </button>
-                    <button onClick={deleteSelected} aria-label="Delete selected">
+                    <button
+                      type="button"
+                      onClick={deleteSelected}
+                      aria-label="Delete selected"
+                      className="grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e5dae6] bg-white text-[#a04d69] hover:bg-[#fff5f8]"
+                    >
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -1475,19 +1681,40 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
           </aside>
         </div>
 
-        <footer className="customizer-footer">
-          <div>
-            <button onClick={resetDesign}>
+        {/* Footer Actions */}
+        <footer className="flex min-h-[62px] items-center justify-between border-t border-[#e9dee9] bg-white px-3 py-2.5 sm:px-5">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={resetDesign}
+              className="hidden min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#e3d8e4] bg-white px-3 text-xs font-bold text-[#24183f] hover:bg-[#faf5fc] md:inline-flex"
+            >
               <RotateCcw size={15} /> Reset design
             </button>
-            <button onClick={saveLocally}>
-              <Save size={15} /> {saved ? "Saved" : "Save locally"}
+            <button
+              type="button"
+              onClick={saveLocally}
+              aria-label="Save locally"
+              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#e3d8e4] bg-white px-3 text-xs font-bold text-[#24183f] hover:bg-[#faf5fc]"
+            >
+              <Save size={15} />
+              <span className="hidden sm:inline">{saved ? "Saved" : "Save locally"}</span>
             </button>
-            <button onClick={download}>
-              <Download size={15} /> Download PNG
+            <button
+              type="button"
+              onClick={download}
+              aria-label="Download PNG"
+              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#e3d8e4] bg-white px-3 text-xs font-bold text-[#24183f] hover:bg-[#faf5fc]"
+            >
+              <Download size={15} />
+              <span className="hidden sm:inline">Download PNG</span>
             </button>
           </div>
-          <button className="finish-design" onClick={finish}>
+          <button
+            type="button"
+            onClick={finish}
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl bg-[#24183f] px-4 text-xs font-bold text-white shadow-[0_8px_20px_rgba(36,24,63,0.18)] transition hover:bg-[#382652] sm:px-5"
+          >
             <Check size={16} /> Finish Design
           </button>
         </footer>

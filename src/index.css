@@ -219,76 +219,76 @@
 
 @media (min-width: 640px) {
   .hero-book-3d .spiral-binding {
-    left: 6%;
-    right: 6%;
-    top: -20px;
-    height: 44px;
+    left: 7%;
+    right: 7%;
+    top: -17px;
+    height: 36px;
   }
 
   .hero-book-3d .spiral-binding::before {
-    top: 25px;
-    height: 9px;
+    top: 22px;
+    height: 8px;
   }
 
   .hero-book-3d .spiral-binding > .spiral-ring-unit {
-    width: 12px;
-    height: 38px;
-    flex: 0 0 12px;
-    border-top-width: 3px;
-    border-right-width: 3px;
-    border-bottom-width: 3px;
-    border-left-width: 3px;
-    transform: translateZ(24px) rotateX(-7deg) rotateZ(-3deg);
+    width: 10.5px;
+    height: 33px;
+    flex: 0 0 10.5px;
+    border-top-width: 2.2px;
+    border-right-width: 2.5px;
+    border-bottom-width: 2.2px;
+    border-left-width: 2.5px;
+    transform: translateZ(22px) rotateX(-7deg) rotateZ(-3deg);
   }
 
   .hero-book-3d .spiral-binding > .spiral-ring-unit::before {
-    left: -2.5px;
-    top: 7px;
-    width: 2.5px;
-    height: 21px;
+    left: -2px;
+    top: 6px;
+    width: 2px;
+    height: 18px;
   }
 
   .hero-book-3d .spiral-binding > .spiral-ring-unit::after {
-    right: -2.5px;
-    top: 10px;
-    width: 2px;
-    height: 17px;
+    right: -2px;
+    top: 8px;
+    width: 1.5px;
+    height: 15px;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-book-3d .spiral-binding {
-    top: -23px;
-    height: 50px;
+    top: -19px;
+    height: 40px;
   }
 
   .hero-book-3d .spiral-binding::before {
-    top: 29px;
-    height: 11px;
+    top: 24px;
+    height: 9px;
   }
 
   .hero-book-3d .spiral-binding > .spiral-ring-unit {
-    width: 15px;
-    height: 45px;
-    flex: 0 0 15px;
-    border-top-width: 3.5px;
-    border-right-width: 4px;
-    border-bottom-width: 3.5px;
-    border-left-width: 4px;
+    width: 11.5px;
+    height: 36px;
+    flex: 0 0 11.5px;
+    border-top-width: 2.5px;
+    border-right-width: 2.8px;
+    border-bottom-width: 2.5px;
+    border-left-width: 2.8px;
   }
 
   .hero-book-3d .spiral-binding > .spiral-ring-unit::before {
-    left: -3px;
-    top: 9px;
-    width: 3px;
-    height: 24px;
+    left: -2.2px;
+    top: 7px;
+    width: 2.2px;
+    height: 20px;
   }
 
   .hero-book-3d .spiral-binding > .spiral-ring-unit::after {
-    right: -3px;
-    top: 12px;
-    width: 2px;
-    height: 20px;
+    right: -2.2px;
+    top: 9px;
+    width: 1.8px;
+    height: 17px;
   }
 }
 

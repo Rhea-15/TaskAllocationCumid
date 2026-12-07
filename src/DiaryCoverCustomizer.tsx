@@ -1102,7 +1102,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
     >
       <div className="animate-customizer-in grid h-full w-full max-w-[1360px] grid-rows-[auto_auto_1fr_auto] overflow-hidden bg-[#fff9f7] shadow-[0_28px_80px_rgba(24,14,40,0.34)] sm:h-[92vh] sm:rounded-3xl sm:border sm:border-white/75 lg:grid-rows-[auto_1fr_auto]">
         {/* Header */}
-        <header className="flex items-center justify-between border-b border-[#e9dee9] bg-white px-4 py-3 sm:px-6 sm:py-3.5">
+        <header className="flex items-center justify-between border-b border-[#e9dee9] bg-[#fff9f7] px-4 py-3 sm:px-6 sm:py-3.5">
           <div>
             <p className="mb-0.5 text-[10px] font-bold tracking-[1.4px] text-[#8055c6] uppercase">
               Cover Studio
@@ -1115,7 +1115,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
             <button
               type="button"
               onClick={loadSaved}
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-[#e3d8e4] bg-white px-3 text-xs font-bold text-[#24183f] transition hover:bg-[#faf5fc]"
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-[#e3d8e4] bg-[#fff9f7] px-3 text-xs font-bold text-[#24183f] transition hover:bg-[#faf5fc]"
             >
               <Save size={15} />
               <span className="hidden sm:inline">Load saved</span>
@@ -1124,7 +1124,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
               type="button"
               onClick={onClose}
               aria-label="Close customizer"
-              className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-[#e9dee9] bg-white text-[#24183f] transition hover:bg-[#f9e5eb]"
+              className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-[#e9dee9] bg-[#fff9f7] text-[#24183f] transition hover:bg-[#f9e5eb]"
             >
               <X size={20} />
             </button>
@@ -1132,7 +1132,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
         </header>
 
         {/* Mobile Edit / Layers Switcher */}
-        <div className="grid grid-cols-2 gap-1.5 border-b border-[#e9dee9] bg-white p-2 lg:hidden">
+        <div className="grid grid-cols-2 gap-1.5 border-b border-[#e9dee9] bg-[#fff9f7] p-2 lg:hidden">
           <button
             type="button"
             onClick={() => setMobileTab("edit")}
@@ -1158,10 +1158,10 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
         </div>
 
         {/* Main 3-Column Studio Grid */}
-        <div className="grid min-h-0 grid-cols-1 overflow-y-auto bg-[#f6eff7] lg:grid-cols-[265px_minmax(0,1fr)_285px] lg:overflow-hidden">
+        <div className="flex min-h-0 flex-col overflow-y-auto bg-[#f6eff7] lg:grid lg:grid-cols-[265px_minmax(0,1fr)_285px] lg:overflow-hidden">
           {/* Left Tools Sidebar */}
           <aside
-            className={`order-2 border-t border-[#e9dee9] bg-[#fffdfc] px-4 pt-2 pb-6 lg:order-1 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-r lg:border-[#eadfea] ${
+            className={`order-2 shrink-0 border-t border-[#e9dee9] bg-[#fffdfc] px-4 pt-2 pb-6 lg:order-1 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-r lg:border-[#eadfea] ${
               mobileTab === "layers" ? "hidden lg:block" : "block"
             }`}
           >
@@ -1179,7 +1179,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                   onClick={() => switchSide("front")}
                   className={`min-h-[34px] cursor-pointer rounded-lg text-xs font-bold transition ${
                     side === "front"
-                      ? "bg-white text-[#8055c6] shadow-sm"
+                      ? "bg-[#fff9f7] text-[#8055c6] shadow-sm"
                       : "text-[#74697a] hover:text-[#24183f]"
                   }`}
                 >
@@ -1190,7 +1190,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                   onClick={() => switchSide("back")}
                   className={`min-h-[34px] cursor-pointer rounded-lg text-xs font-bold transition ${
                     side === "back"
-                      ? "bg-white text-[#8055c6] shadow-sm"
+                      ? "bg-[#fff9f7] text-[#8055c6] shadow-sm"
                       : "text-[#74697a] hover:text-[#24183f]"
                   }`}
                 >
@@ -1248,7 +1248,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                       onClick={() => mutateCoverImage({ fit: "cover" })}
                       className={`min-h-[32px] cursor-pointer rounded-lg text-xs font-bold ${
                         coverImage.fit === "cover"
-                          ? "bg-white text-[#8055c6] shadow-sm"
+                          ? "bg-[#fff9f7] text-[#8055c6] shadow-sm"
                           : "text-[#74697a]"
                       }`}
                     >
@@ -1259,7 +1259,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                       onClick={() => mutateCoverImage({ fit: "contain" })}
                       className={`min-h-[32px] cursor-pointer rounded-lg text-xs font-bold ${
                         coverImage.fit === "contain"
-                          ? "bg-white text-[#8055c6] shadow-sm"
+                          ? "bg-[#fff9f7] text-[#8055c6] shadow-sm"
                           : "text-[#74697a]"
                       }`}
                     >
@@ -1316,7 +1316,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                   <button
                     type="button"
                     onClick={removeCoverImage}
-                    className="flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#ead8df] bg-white text-xs font-bold text-[#a04d69] hover:bg-[#fff5f8]"
+                    className="flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#ead8df] bg-[#fff9f7] text-xs font-bold text-[#a04d69] hover:bg-[#fff5f8]"
                   >
                     <Trash2 size={13} /> Remove image
                   </button>
@@ -1345,7 +1345,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                     className={`flex min-h-[52px] cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border text-[11px] font-semibold transition ${
                       tool === id
                         ? "border-[#b998db] bg-[#efe4f8] text-[#8055c6]"
-                        : "border-[#e8dde8] bg-white text-[#756a7a] hover:bg-[#faf5fc]"
+                        : "border-[#e8dde8] bg-[#fff9f7] text-[#756a7a] hover:bg-[#faf5fc]"
                     }`}
                   >
                     <Icon size={16} />
@@ -1405,14 +1405,14 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                 onChange={(e) => setTextDraft(e.target.value)}
                 placeholder="Name, quote or message"
                 maxLength={55}
-                className="w-full rounded-lg border border-[#e3d7e4] bg-white px-2.5 py-2 text-xs text-[#24183f]"
+                className="w-full rounded-lg border border-[#e3d7e4] bg-[#fff9f7] px-2.5 py-2 text-xs text-[#24183f]"
               />
               <div className="my-2 grid grid-cols-[1fr_50px_32px_32px] gap-1">
                 <select
                   value={activeText?.font ?? font}
                   onChange={(e) => chooseFont(e.target.value)}
                   aria-label="Font family"
-                  className="h-8 min-w-0 rounded-lg border border-[#e4d9e5] bg-white px-1.5 text-xs"
+                  className="h-8 min-w-0 rounded-lg border border-[#e4d9e5] bg-[#fff9f7] px-1.5 text-xs"
                 >
                   <option value={'"DM Serif Display", serif'}>Elegant serif</option>
                   <option value={'"Caveat", cursive'}>Handwritten</option>
@@ -1425,7 +1425,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                   value={activeText?.size ?? fontSize}
                   onChange={(e) => chooseFontSize(Number(e.target.value))}
                   aria-label="Font size"
-                  className="h-8 min-w-0 rounded-lg border border-[#e4d9e5] bg-white px-1.5 text-center text-xs"
+                  className="h-8 min-w-0 rounded-lg border border-[#e4d9e5] bg-[#fff9f7] px-1.5 text-center text-xs"
                 />
                 <button
                   type="button"
@@ -1434,7 +1434,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                   className={`grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e4d9e5] ${
                     (activeText?.bold ?? textBold)
                       ? "bg-[#eee2f8] text-[#8055c6]"
-                      : "bg-white text-[#24183f]"
+                      : "bg-[#fff9f7] text-[#24183f]"
                   }`}
                 >
                   <Bold size={15} />
@@ -1446,7 +1446,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                   className={`grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e4d9e5] ${
                     (activeText?.italic ?? textItalic)
                       ? "bg-[#eee2f8] text-[#8055c6]"
-                      : "bg-white text-[#24183f]"
+                      : "bg-[#fff9f7] text-[#24183f]"
                   }`}
                 >
                   <Italic size={15} />
@@ -1489,7 +1489,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
 
           {/* Center Interactive Cover Canvas */}
           <main
-            className={`order-1 flex min-h-0 min-w-0 flex-col items-center px-4 pt-3 pb-5 lg:order-2 lg:overflow-auto lg:px-6 ${
+            className={`order-1 flex shrink-0 min-w-0 flex-col items-center px-4 pt-3 pb-6 lg:order-2 lg:min-h-0 lg:overflow-auto lg:px-6 ${
               mobileTab === "layers" ? "hidden lg:flex" : "flex"
             }`}
           >
@@ -1500,7 +1500,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                   onClick={undo}
                   disabled={!history.length}
                   aria-label="Undo"
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#e2d6e4] bg-white disabled:cursor-not-allowed disabled:opacity-30"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#e2d6e4] bg-[#fff9f7] disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   <Undo2 size={16} />
                 </button>
@@ -1509,7 +1509,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                   onClick={redo}
                   disabled={!future.length}
                   aria-label="Redo"
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#e2d6e4] bg-white disabled:cursor-not-allowed disabled:opacity-30"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#e2d6e4] bg-[#fff9f7] disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   <Redo2 size={16} />
                 </button>
@@ -1521,14 +1521,14 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                 type="button"
                 onClick={clearArtwork}
                 disabled={!layers.length}
-                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[#e2d6e4] bg-white px-2.5 text-xs font-semibold text-[#24183f] disabled:cursor-not-allowed disabled:opacity-30"
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[#e2d6e4] bg-[#fff9f7] px-2.5 text-xs font-semibold text-[#24183f] disabled:cursor-not-allowed disabled:opacity-30"
               >
                 <Trash2 size={14} /> Clear
               </button>
             </div>
 
-            <div className="my-3 flex w-full max-w-[440px] flex-1 items-center justify-center lg:my-auto lg:max-w-[460px]">
-              <div className="relative aspect-[330/375] w-full max-w-[310px] sm:max-w-[370px] lg:max-w-[410px]">
+            <div className="my-4 flex w-full max-w-[440px] items-center justify-center pt-2 lg:my-auto lg:max-w-[460px] lg:flex-1">
+              <div className="relative aspect-[330/375] w-full max-w-[270px] sm:max-w-[350px] lg:max-w-[410px]">
                 <div
                   className="pointer-events-none absolute -top-2 right-[5%] left-[5%] z-10 flex h-7 justify-between"
                   aria-hidden="true"
@@ -1560,11 +1560,11 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
 
           {/* Right Layers Panel */}
           <aside
-            className={`order-3 border-[#eadfea] bg-[#fffdfc] p-4 lg:min-h-0 lg:overflow-y-auto lg:border-l ${
+            className={`order-3 shrink-0 border-[#eadfea] bg-[#fffdfc] p-4 lg:min-h-0 lg:overflow-y-auto lg:border-l ${
               mobileTab === "edit" ? "hidden lg:block" : "block"
             }`}
           >
-            <section className="rounded-2xl border border-[#e8dde9] bg-white p-3.5">
+            <section className="rounded-2xl border border-[#e8dde9] bg-[#fff9f7] p-3.5">
               <div className="flex items-center justify-between">
                 <h3 className="flex items-center gap-1.5 text-[11px] font-bold tracking-[1px] text-[#74697a] uppercase">
                   <Layers3 size={15} /> Layers
@@ -1637,7 +1637,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                       value={selected.text}
                       onChange={(e) => mutateSelected({ text: e.target.value })}
                       aria-label="Edit selected text"
-                      className="w-full rounded-lg border border-[#e3d7e4] bg-white px-2.5 py-1.5 text-xs"
+                      className="w-full rounded-lg border border-[#e3d7e4] bg-[#fff9f7] px-2.5 py-1.5 text-xs"
                     />
                   )}
                   <div className="grid grid-cols-4 gap-1.5">
@@ -1645,7 +1645,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                       type="button"
                       onClick={() => moveLayer("up")}
                       aria-label="Bring forward"
-                      className="grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e5dae6] bg-white hover:bg-[#faf5fc]"
+                      className="grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e5dae6] bg-[#fff9f7] hover:bg-[#faf5fc]"
                     >
                       <ArrowUp size={14} />
                     </button>
@@ -1653,7 +1653,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                       type="button"
                       onClick={() => moveLayer("down")}
                       aria-label="Send backward"
-                      className="grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e5dae6] bg-white hover:bg-[#faf5fc]"
+                      className="grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e5dae6] bg-[#fff9f7] hover:bg-[#faf5fc]"
                     >
                       <ArrowDown size={14} />
                     </button>
@@ -1662,7 +1662,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                       onClick={duplicateSelected}
                       disabled={selected.type === "stroke"}
                       aria-label="Duplicate"
-                      className="grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e5dae6] bg-white hover:bg-[#faf5fc] disabled:cursor-not-allowed disabled:opacity-35"
+                      className="grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e5dae6] bg-[#fff9f7] hover:bg-[#faf5fc] disabled:cursor-not-allowed disabled:opacity-35"
                     >
                       <Copy size={14} />
                     </button>
@@ -1670,7 +1670,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
                       type="button"
                       onClick={deleteSelected}
                       aria-label="Delete selected"
-                      className="grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e5dae6] bg-white text-[#a04d69] hover:bg-[#fff5f8]"
+                      className="grid h-8 cursor-pointer place-items-center rounded-lg border border-[#e5dae6] bg-[#fff9f7] text-[#a04d69] hover:bg-[#fff5f8]"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -1682,12 +1682,12 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
         </div>
 
         {/* Footer Actions */}
-        <footer className="flex min-h-[62px] items-center justify-between border-t border-[#e9dee9] bg-white px-3 py-2.5 sm:px-5">
+        <footer className="flex min-h-[62px] items-center justify-between border-t border-[#e9dee9] bg-[#fff9f7] px-3 py-2.5 sm:px-5">
           <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={resetDesign}
-              className="hidden min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#e3d8e4] bg-white px-3 text-xs font-bold text-[#24183f] hover:bg-[#faf5fc] md:inline-flex"
+              className="hidden min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#e3d8e4] bg-[#fff9f7] px-3 text-xs font-bold text-[#24183f] hover:bg-[#faf5fc] md:inline-flex"
             >
               <RotateCcw size={15} /> Reset design
             </button>
@@ -1695,7 +1695,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
               type="button"
               onClick={saveLocally}
               aria-label="Save locally"
-              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#e3d8e4] bg-white px-3 text-xs font-bold text-[#24183f] hover:bg-[#faf5fc]"
+              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#e3d8e4] bg-[#fff9f7] px-3 text-xs font-bold text-[#24183f] hover:bg-[#faf5fc]"
             >
               <Save size={15} />
               <span className="hidden sm:inline">{saved ? "Saved" : "Save locally"}</span>
@@ -1704,7 +1704,7 @@ export default function DiaryCoverCustomizer({ open, onClose, onTextureChange, o
               type="button"
               onClick={download}
               aria-label="Download PNG"
-              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#e3d8e4] bg-white px-3 text-xs font-bold text-[#24183f] hover:bg-[#faf5fc]"
+              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#e3d8e4] bg-[#fff9f7] px-3 text-xs font-bold text-[#24183f] hover:bg-[#faf5fc]"
             >
               <Download size={15} />
               <span className="hidden sm:inline">Download PNG</span>

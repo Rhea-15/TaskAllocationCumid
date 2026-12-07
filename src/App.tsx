@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import DiaryCoverCustomizer, { type CustomDesignPayload } from "./DiaryCoverCustomizer";
 import {
   COVERS,
@@ -311,17 +311,19 @@ function SpiralBinding() {
 
 /* ================= ILLUSTRATED SHELF NOTEBOOK COVERS ================= */
 function ShelfDiaryIllustration({ id }: { id: CoverId }) {
+  const uid = useId();
+
   switch (id) {
     case "floral":
       return (
         <svg viewBox="0 0 150 204" className="block h-full w-full">
           <defs>
-            <linearGradient id="shelf-g-lav" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id={`${uid}-lav`} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#9487cf" />
               <stop offset="100%" stopColor="#7a6cb8" />
             </linearGradient>
           </defs>
-          <rect width="150" height="204" fill="url(#shelf-g-lav)" />
+          <rect width="150" height="204" fill={`url(#${uid}-lav)`} />
           <path d="M124 22a6 6 0 1 0 5 9 4.8 4.8 0 1 1-5-9z" fill="#f7cf73" />
           <circle cx="24" cy="36" r="1.4" fill="#f7cf73" />
           <circle cx="112" cy="40" r="1.4" fill="#f7cf73" />
@@ -388,12 +390,12 @@ function ShelfDiaryIllustration({ id }: { id: CoverId }) {
       return (
         <svg viewBox="0 0 150 204" className="block h-full w-full">
           <defs>
-            <linearGradient id="shelf-g-night" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={`${uid}-night`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#26202d" />
               <stop offset="100%" stopColor="#18141e" />
             </linearGradient>
           </defs>
-          <rect width="150" height="204" fill="url(#shelf-g-night)" />
+          <rect width="150" height="204" fill={`url(#${uid}-night)`} />
           {[
             [24, 34, 1.4],
             [118, 32, 1.5],
@@ -466,12 +468,12 @@ function ShelfDiaryIllustration({ id }: { id: CoverId }) {
       return (
         <svg viewBox="0 0 150 204" className="block h-full w-full">
           <defs>
-            <linearGradient id="shelf-g-sage" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id={`${uid}-sage`} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#859e7d" />
               <stop offset="100%" stopColor="#6b8463" />
             </linearGradient>
           </defs>
-          <rect width="150" height="204" fill="url(#shelf-g-sage)" />
+          <rect width="150" height="204" fill={`url(#${uid}-sage)`} />
           <g fill="#566f4f" opacity="0.72">
             <path d="M12 204C22 162 42 132 68 106" stroke="#536b4c" strokeWidth="2" fill="none" />
             <ellipse cx="26" cy="174" rx="16" ry="7" transform="rotate(-38 26 174)" />
@@ -738,12 +740,12 @@ function ShelfDiaryIllustration({ id }: { id: CoverId }) {
       return (
         <svg viewBox="0 0 150 204" className="block h-full w-full">
           <defs>
-            <linearGradient id="shelf-g-magic" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id={`${uid}-magic`} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#9487cf" />
               <stop offset="100%" stopColor="#7c6ec0" />
             </linearGradient>
           </defs>
-          <rect width="150" height="204" fill="url(#shelf-g-magic)" />
+          <rect width="150" height="204" fill={`url(#${uid}-magic)`} />
           <path d="M122 36l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#fff9f0" />
           <path d="M28 164l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f8d486" />
           <path
@@ -827,11 +829,11 @@ function ShelfBook({ id }: { id: CoverId }) {
     >
       <div className="shelf-book-3d relative flex flex-col items-center">
         {/* Top Metallic Spiral Rings */}
-        <div className="pointer-events-none relative z-10 -mb-[6px] mr-2.5 flex h-[14px] w-[114px] justify-between px-2.5 sm:-mb-[7px] sm:mr-3 sm:h-[15px] sm:w-[142px] sm:px-[11px]">
+        <div className="pointer-events-none relative z-20 -mb-[9px] mr-[13.5px] flex h-[18px] w-[126px] justify-between px-2.5 sm:-mb-[10px] sm:mr-[16px] sm:h-[20px] sm:w-[146px] sm:px-2.5">
           {Array.from({ length: 8 }).map((_, idx) => (
             <span
               key={idx}
-              className="h-[14px] w-[6.5px] rounded-[4px] bg-gradient-to-r from-[#2f2b36] via-[#e5e1ec] to-[#26222c] shadow-[1px_2px_3px_rgba(0,0,0,0.38),inset_0_1px_1px_rgba(255,255,255,0.7)] sm:h-[16px] sm:w-[7.5px]"
+              className="h-[18px] w-[5.5px] rounded-full bg-gradient-to-r from-[#2f2b36] via-[#ece8f4] to-[#26222c] shadow-[1px_2px_2.5px_rgba(0,0,0,0.38),inset_0_1px_1px_rgba(255,255,255,0.75)] sm:h-[20px] sm:w-[6.5px]"
             />
           ))}
         </div>
@@ -865,7 +867,7 @@ function HangingPothosPlant() {
   return (
     <svg
       viewBox="0 0 180 370"
-      className="pointer-events-none absolute top-6 -left-8 z-20 hidden h-[365px] w-[175px] drop-shadow-[4px_10px_12px_rgba(74,52,78,0.18)] lg:block"
+      className="pointer-events-none absolute -top-3 -left-6 z-20 h-[195px] w-[94px] drop-shadow-[4px_10px_12px_rgba(74,52,78,0.18)] sm:top-0 sm:-left-7 sm:h-[260px] sm:w-[125px] lg:top-6 lg:-left-8 lg:h-[365px] lg:w-[175px]"
       aria-hidden="true"
     >
       <path d="M52 72h68l-7 48a10 10 0 0 1-10 8H69a10 10 0 0 1-10-8z" fill="#e7c6c2" />
@@ -1137,12 +1139,15 @@ function DiaryLibrary({
       <div className="group relative flex flex-col items-center" key={cover.id}>
         <button
           type="button"
-          className={`flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 ${isSelected ? "shelf-book-selected" : ""
-            }`}
+          className={`flex h-[112px] w-[72px] cursor-pointer items-end justify-center border-0 bg-transparent p-0 sm:h-[168px] sm:w-[126px] md:h-auto md:w-auto ${
+            isSelected ? "shelf-book-selected" : ""
+          }`}
           onClick={() => onExplore(cover.id)}
           aria-label={`Explore ${cover.name}, ${cover.shortName}`}
         >
-          <ShelfBook id={cover.id} />
+          <div className="origin-bottom scale-[0.51] sm:scale-[0.78] md:scale-100">
+            <ShelfBook id={cover.id} />
+          </div>
         </button>
         <button
           type="button"
@@ -1151,12 +1156,13 @@ function DiaryLibrary({
             liked ? `Remove ${cover.name} from wishlist` : `Save ${cover.name} to wishlist`
           }
           aria-pressed={liked}
-          className={`absolute top-4 right-3.5 z-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border shadow-[0_4px_10px_rgba(56,36,68,0.18)] transition duration-200 sm:opacity-0 sm:group-hover:scale-100 sm:group-hover:opacity-100 ${liked
+          className={`absolute top-1.5 right-0.5 z-10 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border shadow-[0_4px_10px_rgba(56,36,68,0.18)] transition duration-200 sm:top-3 sm:right-2 sm:h-7 sm:w-7 sm:opacity-0 sm:group-hover:scale-100 sm:group-hover:opacity-100 md:top-4 md:right-3.5 ${
+            liked
               ? "scale-100 border-transparent bg-[#8755e3] text-white opacity-100"
               : "scale-95 border-white/85 bg-[#fffafd]/90 text-[#8454bc]"
-            }`}
+          }`}
         >
-          <Heart size={13} fill={liked ? "currentColor" : "none"} />
+          <Heart className="h-2.5 w-2.5 sm:h-[13px] sm:w-[13px]" fill={liked ? "currentColor" : "none"} />
         </button>
       </div>
     );
@@ -1262,7 +1268,7 @@ function DiaryLibrary({
                 aria-selected={category === item}
                 className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium backdrop-blur-sm transition sm:px-5 sm:text-sm ${category === item
                     ? "border border-transparent bg-gradient-to-br from-[#9162eb] to-[#7d49dc] text-white shadow-[0_6px_16px_rgba(132,84,188,0.32)]"
-                    : "border border-[#ad8fce]/55 bg-[#fffafd]/60 text-[#3a2949] hover:border-[#9e74d4] hover:bg-white/90"
+                    : "border border-[#ad8fce]/55 bg-[#fffafd]/60 text-[#3a2949] hover:border-[#9e74d4] hover:bg-[#fff9f7]/90"
                   }`}
               >
                 {item}
@@ -1273,23 +1279,23 @@ function DiaryLibrary({
       </div>
 
       {/* Arched Wooden Bookshelf */}
-      <div className="relative z-10 mx-auto mt-4 w-full max-w-[1320px] px-3 sm:px-6 lg:-mt-2 lg:px-9">
-        <div className="relative w-full rounded-t-[100px] rounded-b-[10px] bg-gradient-to-b from-[#f6e2da] via-[#ebd0c9] to-[#dfc0bc] px-2.5 pt-3 shadow-[0_24px_48px_rgba(105,72,118,0.2),inset_0_2px_3px_rgba(255,255,255,0.85),inset_0_-2px_6px_rgba(154,114,116,0.25)] sm:rounded-t-[180px] sm:px-4 sm:pt-4 lg:rounded-t-[300px]">
+      <div className="relative z-10 mx-auto mt-6 w-full max-w-[1320px] px-3 sm:mt-8 sm:px-6 lg:mt-8 lg:px-9">
+        <div className="relative w-full rounded-t-[155px] rounded-b-[10px] bg-gradient-to-b from-[#f6e2da] via-[#ebd0c9] to-[#dfc0bc] px-2.5 pt-3 shadow-[0_24px_48px_rgba(105,72,118,0.2),inset_0_2px_3px_rgba(255,255,255,0.85),inset_0_-2px_6px_rgba(154,114,116,0.25)] sm:rounded-t-[200px] sm:px-4 sm:pt-4 lg:rounded-t-[300px]">
           <HangingPothosPlant />
 
-          <div className="relative overflow-visible rounded-t-[90px] rounded-b-[4px] bg-[radial-gradient(ellipse_62%_48%_at_50%_18%,rgba(255,232,214,0.92)_0%,rgba(247,214,209,0.65)_48%,rgba(213,186,214,0.85)_100%),linear-gradient(180deg,#f3d6cf_0%,#dec3d6_54%,#d4bad4_100%)] shadow-[inset_0_22px_36px_rgba(124,86,112,0.26),inset_14px_0_24px_rgba(132,95,118,0.16),inset_-14px_0_24px_rgba(132,95,118,0.16)] sm:rounded-t-[168px] lg:rounded-t-[286px]">
+          <div className="relative overflow-visible rounded-t-[145px] rounded-b-[4px] bg-[radial-gradient(ellipse_62%_48%_at_50%_18%,rgba(255,232,214,0.92)_0%,rgba(247,214,209,0.65)_48%,rgba(213,186,214,0.85)_100%),linear-gradient(180deg,#f3d6cf_0%,#dec3d6_54%,#d4bad4_100%)] shadow-[inset_0_22px_36px_rgba(124,86,112,0.26),inset_14px_0_24px_rgba(132,95,118,0.16),inset_-14px_0_24px_rgba(132,95,118,0.16)] sm:rounded-t-[188px] lg:rounded-t-[286px]">
             <div
-              className="pointer-events-none absolute right-6 bottom-3 z-0 hidden h-[220px] w-[210px] rounded-full bg-[radial-gradient(circle,rgba(255,236,198,0.78)_0%,rgba(255,224,186,0.32)_48%,transparent_74%)] lg:block"
+              className="pointer-events-none absolute right-4 bottom-2 z-0 h-[150px] w-[150px] rounded-full bg-[radial-gradient(circle,rgba(255,236,198,0.78)_0%,rgba(255,224,186,0.32)_48%,transparent_74%)] sm:right-6 sm:bottom-3 sm:h-[220px] sm:w-[210px]"
               aria-hidden="true"
             />
 
-            {/* Top Shelf */}
-            <div className="relative z-10 flex min-h-[225px] items-end justify-between px-3 pt-12 sm:min-h-[255px] sm:px-6 lg:min-h-[274px] lg:px-14 lg:pt-14">
+            {/* Top Shelf (4 books across on all viewports) */}
+            <div className="relative z-10 flex min-h-[145px] items-end justify-between px-2 pt-8 sm:min-h-[210px] sm:px-6 sm:pt-12 lg:min-h-[274px] lg:px-14 lg:pt-14">
               <div className="hidden w-[122px] shrink-0 flex-col items-center justify-end lg:flex">
                 <WhiteCatFigurine />
               </div>
 
-              <div className="grid flex-1 grid-cols-2 items-end justify-items-center gap-x-3 gap-y-6 px-2 sm:gap-x-5 sm:px-4 md:grid-cols-4 lg:px-7">
+              <div className="grid flex-1 grid-cols-4 items-end justify-items-center gap-x-1.5 px-1.5 sm:gap-x-3 sm:px-4 lg:gap-x-5 lg:px-7">
                 {firstRow.map(renderDiary)}
               </div>
 
@@ -1300,17 +1306,17 @@ function DiaryLibrary({
 
             {/* Middle Horizontal Plank */}
             <div
-              className="relative z-20 h-[15px] w-full bg-gradient-to-b from-[#f9e3ce] via-[#ecc6a7] to-[#c18f6d] shadow-[0_10px_18px_rgba(88,56,82,0.24),inset_0_1px_1px_rgba(255,255,255,0.8)] sm:h-[17px]"
+              className="relative z-20 h-[13px] w-full bg-gradient-to-b from-[#f9e3ce] via-[#ecc6a7] to-[#c18f6d] shadow-[0_10px_18px_rgba(88,56,82,0.24),inset_0_1px_1px_rgba(255,255,255,0.8)] sm:h-[17px]"
               aria-hidden="true"
             />
 
-            {/* Bottom Shelf */}
-            <div className="relative z-10 flex min-h-[225px] items-end justify-between px-3 pt-8 sm:min-h-[250px] sm:px-6 lg:min-h-[268px] lg:px-14 lg:pt-9">
+            {/* Bottom Shelf (4 books across on all viewports) */}
+            <div className="relative z-10 flex min-h-[138px] items-end justify-between px-2 pt-6 sm:min-h-[200px] sm:px-6 sm:pt-8 lg:min-h-[268px] lg:px-14 lg:pt-9">
               <div className="hidden w-[122px] shrink-0 flex-col items-center justify-end lg:flex">
                 <PenCupOnBooksProp />
               </div>
 
-              <div className="grid flex-1 grid-cols-2 items-end justify-items-center gap-x-3 gap-y-6 px-2 sm:gap-x-5 sm:px-4 md:grid-cols-4 lg:px-7">
+              <div className="grid flex-1 grid-cols-4 items-end justify-items-center gap-x-1.5 px-1.5 sm:gap-x-3 sm:px-4 lg:gap-x-5 lg:px-7">
                 {secondRow.map(renderDiary)}
               </div>
 
@@ -1331,7 +1337,7 @@ function DiaryLibrary({
       {/* Bottom-Right Pastel Satin Bow */}
       <svg
         viewBox="0 0 180 120"
-        className="pointer-events-none absolute -right-2 -bottom-2.5 z-10 hidden h-[110px] w-[170px] sm:block"
+        className="pointer-events-none absolute -right-2 -bottom-2 z-10 h-[72px] w-[112px] sm:-bottom-2.5 sm:h-[110px] sm:w-[170px]"
         aria-hidden="true"
       >
         <path
@@ -1416,7 +1422,7 @@ function Toast({
         <button
           type="button"
           onClick={onAction}
-          className="cursor-pointer rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#24183f] transition hover:bg-[#f9e5eb]"
+          className="cursor-pointer rounded-lg bg-[#fff9f7] px-2.5 py-1.5 text-[11px] font-bold text-[#24183f] transition hover:bg-[#f9e5eb]"
         >
           {action}
         </button>
@@ -1429,7 +1435,7 @@ function MoonlitCatScene() {
   return (
     <svg
       viewBox="0 0 420 430"
-      className="pointer-events-none absolute -bottom-1.5 -left-1 z-0 hidden h-[300px] w-[280px] opacity-65 md:block lg:h-[410px] lg:w-[390px] lg:opacity-100"
+      className="pointer-events-none absolute -bottom-1.5 -left-1 z-0 block h-[195px] w-[185px] opacity-45 sm:h-[260px] sm:w-[245px] sm:opacity-65 lg:h-[410px] lg:w-[390px] lg:opacity-100"
       aria-hidden="true"
     >
       <defs>
@@ -1629,7 +1635,6 @@ function DiaryVibeQuiz({
   const [complete, setComplete] = useState(false);
   const result = getQuizResult(answers);
   const product = COVERS.find((cover) => cover.id === result.coverId)!;
-  const progressPercent = Math.round(((step + 1) / QUIZ_QUESTIONS.length) * 100);
 
   const startQuiz = () => {
     setStarted(true);
@@ -1776,7 +1781,7 @@ function DiaryVibeQuiz({
                   <button
                     type="button"
                     onClick={() => onAddToCart(result.coverId)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-white/90 bg-[#fffafe]/75 px-5 py-2.5 text-xs font-semibold text-[#362049] shadow-[0_8px_20px_rgba(72,44,100,0.12)] backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white sm:text-sm"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-white/90 bg-[#fffafe]/75 px-5 py-2.5 text-xs font-semibold text-[#362049] shadow-[0_8px_20px_rgba(72,44,100,0.12)] backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-[#fff9f7] sm:text-sm"
                   >
                     {addingCover === result.coverId ? (
                       <Check size={16} />
@@ -1795,7 +1800,7 @@ function DiaryVibeQuiz({
               <button
                 type="button"
                 onClick={retakeQuiz}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-white/90 bg-[#fffafe]/75 px-5 py-2.5 text-xs font-semibold text-[#362049] shadow-[0_8px_20px_rgba(72,44,100,0.12)] backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white sm:text-sm"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-white/90 bg-[#fffafe]/75 px-5 py-2.5 text-xs font-semibold text-[#362049] shadow-[0_8px_20px_rgba(72,44,100,0.12)] backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-[#fff9f7] sm:text-sm"
               >
                 <RotateCcw size={15} /> Retake Quiz
               </button>
@@ -1803,24 +1808,6 @@ function DiaryVibeQuiz({
           </div>
         ) : (
           <>
-            {/* Progress Bar */}
-            <div className="relative z-10 mb-3 flex w-full flex-col items-end gap-1.5 sm:absolute sm:top-8 sm:right-11 sm:mb-0 sm:w-[245px]">
-              <span className="text-sm font-semibold text-[#38214e]">{progressPercent}%</span>
-              <div
-                className="h-1.5 w-full overflow-hidden rounded-full bg-[#42275a]/25"
-                role="progressbar"
-                aria-label="Quiz progress"
-                aria-valuemin={1}
-                aria-valuemax={QUIZ_QUESTIONS.length}
-                aria-valuenow={step + 1}
-              >
-                <i
-                  className="block h-full rounded-full bg-[#3c2254] transition-all duration-300"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-            </div>
-
             {/* Center Question + 2x2 Glassmorphic Pill Options */}
             <div
               className="relative z-10 mx-auto my-auto flex w-full max-w-[670px] flex-col items-center pt-2 pb-4 text-center sm:pt-7 lg:pl-[88px]"
@@ -1841,7 +1828,7 @@ function DiaryVibeQuiz({
               </h2>
 
               <div
-                className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-4"
+                className="grid w-full grid-cols-2 gap-2.5 sm:gap-x-5 sm:gap-y-4"
                 role="radiogroup"
                 aria-label={QUIZ_QUESTIONS[step].prompt}
               >
@@ -1854,7 +1841,7 @@ function DiaryVibeQuiz({
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => selectAnswer(index)}
-                      className={`relative flex cursor-pointer items-center justify-center rounded-full px-5 py-3.5 text-sm font-medium text-[#321d46] backdrop-blur-md transition duration-200 sm:px-6 sm:py-4 sm:text-base ${isSelected
+                      className={`relative flex cursor-pointer items-center justify-center rounded-full px-3 py-3 text-xs leading-snug font-medium text-[#321d46] backdrop-blur-md transition duration-200 sm:px-6 sm:py-4 sm:text-base ${isSelected
                           ? "border-[1.5px] border-[#6a4299] bg-gradient-to-br from-[#fffcff]/90 to-[#f2e2fe]/75 font-semibold shadow-[0_14px_30px_rgba(84,48,122,0.22),0_0_0_2.5px_rgba(112,70,162,0.28)]"
                           : "border-[1.5px] border-white/80 bg-gradient-to-br from-[#fffafe]/60 to-[#f7eafc]/35 shadow-[0_10px_24px_rgba(74,46,102,0.1)] hover:-translate-y-0.5 hover:border-white hover:from-[#fffcff]/80 hover:to-[#faf0fe]/55"
                         }`}
@@ -1871,7 +1858,7 @@ function DiaryVibeQuiz({
               <button
                 type="button"
                 onClick={() => (step === 0 ? setStarted(false) : setStep((c) => c - 1))}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-white/90 bg-[#fffafe]/75 px-5 py-2.5 text-xs font-semibold text-[#362049] shadow-[0_8px_20px_rgba(72,44,100,0.12)] backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white sm:text-sm"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-white/90 bg-[#fffafe]/75 px-5 py-2.5 text-xs font-semibold text-[#362049] shadow-[0_8px_20px_rgba(72,44,100,0.12)] backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-[#fff9f7] sm:text-sm"
               >
                 <span aria-hidden="true">←</span> Back
               </button>
@@ -2513,7 +2500,7 @@ export default function App() {
       {!productExperienceOpen && (
         <>
           {/* Sticky Glass Navigation Header */}
-          <header className="sticky top-3.5 z-30 mx-auto mt-3.5 flex h-[66px] w-[calc(100%-24px)] max-w-[1240px] items-center justify-between rounded-[22px] border border-white/80 bg-gradient-to-br from-white/75 to-[#fff9f7]/50 px-4 shadow-[0_16px_45px_rgba(63,42,78,0.1),inset_0_1px_0_rgba(255,255,255,0.94)] backdrop-blur-xl sm:h-[70px] sm:w-[calc(100%-32px)] sm:px-6">
+          <header className="sticky top-3.5 z-30 mx-auto mt-3.5 flex h-[66px] w-[calc(100%-24px)] max-w-[1240px] items-center justify-between rounded-[22px] border border-white/80 bg-gradient-to-br from-[#fff9f7]/85 to-[#fff9f7]/60 px-4 shadow-[0_16px_45px_rgba(63,42,78,0.1),inset_0_1px_0_rgba(255,255,255,0.94)] backdrop-blur-xl sm:h-[70px] sm:w-[calc(100%-32px)] sm:px-6">
             <a
               href="#"
               className="text-2xl font-bold tracking-[-1.7px] text-[#24183f] sm:text-[27px]"
@@ -2692,7 +2679,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={closeProductExperience}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-[1.5px] border-white/90 bg-[#fffafe]/80 px-3.5 py-2 text-xs font-bold text-[#24183f] shadow-[0_8px_20px_rgba(74,46,102,0.1)] backdrop-blur-md transition hover:-translate-x-0.5 hover:bg-white"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-[1.5px] border-white/90 bg-[#fffafe]/80 px-3.5 py-2 text-xs font-bold text-[#24183f] shadow-[0_8px_20px_rgba(74,46,102,0.1)] backdrop-blur-md transition hover:-translate-x-0.5 hover:bg-[#fff9f7]"
               >
                 <ChevronLeft size={16} /> Back to Diary Library
               </button>
@@ -2714,7 +2701,7 @@ export default function App() {
 
           <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-stretch gap-6 px-4 sm:px-7 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.75fr)]">
             {/* Left 3D Stage Card */}
-            <div className="min-w-0 rounded-[23px] border border-white/90 bg-white/85 p-3.5 shadow-[0_18px_60px_rgba(70,48,88,0.09)] sm:p-5">
+            <div className="min-w-0 rounded-[23px] border border-white/90 bg-[#fff9f7]/90 p-3.5 shadow-[0_18px_60px_rgba(70,48,88,0.09)] sm:p-5">
               <div className="flex justify-between px-1 pb-3.5 text-[10px] tracking-[1.2px] text-[#70677d] uppercase">
                 <span className="flex items-center gap-2 text-[#567254]">
                   <i className="h-1.5 w-1.5 rounded-full bg-[#83ae78] shadow-[0_0_0_3px_#e8f1e5]" />{" "}
@@ -2724,7 +2711,7 @@ export default function App() {
               </div>
 
               <div
-                className={`book-stage is-${motionMode} relative grid h-[430px] cursor-grab touch-none place-items-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_45%,#fff_0,#faf5fb_48%,#f0e7f3_100%)] select-none active:cursor-grabbing sm:h-[520px] lg:h-[555px]`}
+                className={`book-stage is-${motionMode} relative grid h-[430px] cursor-grab touch-none place-items-center overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_45%,#fff9f7_0,#faf5fb_48%,#f0e7f3_100%)] select-none active:cursor-grabbing sm:h-[520px] lg:h-[555px]`}
                 style={{ perspective: "1300px", perspectiveOrigin: "50% 45%" }}
                 tabIndex={0}
                 role="application"
@@ -2736,7 +2723,7 @@ export default function App() {
                 onKeyDown={onPreviewKeyDown}
               >
                 <div
-                  className="absolute top-3.5 left-1/2 z-10 flex -translate-x-1/2 gap-1 rounded-full border border-[#e1d5e7]/85 bg-white/80 p-1 shadow-[0_6px_20px_rgba(49,30,65,0.08)] backdrop-blur-md"
+                  className="absolute top-3.5 left-1/2 z-10 flex -translate-x-1/2 gap-1 rounded-full border border-[#e1d5e7]/85 bg-[#fff9f7]/85 p-1 shadow-[0_6px_20px_rgba(49,30,65,0.08)] backdrop-blur-md"
                   aria-label="Quick diary views"
                 >
                   {(["front", "back", "spine", "360"] as const).map((view) => (
@@ -2798,7 +2785,7 @@ export default function App() {
                   <div className="book-pages book-pages-bottom" />
                 </div>
 
-                <div className="absolute bottom-4 flex items-center gap-1 rounded-full bg-white/75 px-3 py-1.5 text-[10px] tracking-wider text-[#8d8196] uppercase">
+                <div className="absolute bottom-4 flex items-center gap-1 rounded-full bg-[#fff9f7]/80 px-3 py-1.5 text-[10px] tracking-wider text-[#8d8196] uppercase">
                   <ChevronLeft size={15} /> drag <ChevronRight size={15} />
                 </div>
               </div>
@@ -2842,7 +2829,7 @@ export default function App() {
                     type="button"
                     aria-label="Zoom out"
                     onClick={() => setZoom((value) => Math.max(75, value - 5))}
-                    className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-[#e9dfea] bg-white"
+                    className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-[#e9dfea] bg-[#fff9f7]"
                   >
                     <Minus size={14} />
                   </button>
@@ -2859,7 +2846,7 @@ export default function App() {
                     type="button"
                     aria-label="Zoom in"
                     onClick={() => setZoom((value) => Math.min(125, value + 5))}
-                    className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-[#e9dfea] bg-white"
+                    className="grid h-7 w-7 cursor-pointer place-items-center rounded-lg border border-[#e9dfea] bg-[#fff9f7]"
                   >
                     <Plus size={14} />
                   </button>
@@ -2869,7 +2856,7 @@ export default function App() {
             </div>
 
             {/* Right Cover Selection Panel */}
-            <aside className="rounded-[23px] border border-white/90 bg-white/85 p-5 shadow-[0_18px_60px_rgba(70,48,88,0.09)] sm:p-6">
+            <aside className="rounded-[23px] border border-white/90 bg-[#fff9f7]/90 p-5 shadow-[0_18px_60px_rgba(70,48,88,0.09)] sm:p-6">
               <div className="flex items-start justify-between border-b border-[#e9dfea] pb-4">
                 <div>
                   <p className="mb-1.5 text-[11px] font-bold tracking-[1.7px] text-[#8055c6] uppercase">
@@ -2885,7 +2872,7 @@ export default function App() {
                   aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
                   className={`grid h-10 w-10 cursor-pointer place-items-center rounded-full border transition hover:scale-105 ${isWishlisted
                       ? "border-[#f2c6d5] bg-[#fff0f4] text-[#c85e84]"
-                      : "border-[#e9dfea] bg-white text-[#24183f]"
+                      : "border-[#e9dfea] bg-[#fff9f7] text-[#24183f]"
                     }`}
                 >
                   <Heart
@@ -3022,7 +3009,7 @@ export default function App() {
                           : `Add ${cover.name} to wishlist`
                       }
                       aria-pressed={liked}
-                      className={`absolute top-3 right-3 z-10 grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-white/85 bg-white/65 shadow-[0_6px_16px_rgba(72,48,98,0.1)] backdrop-blur-md transition hover:scale-105 hover:bg-white ${liked ? "bg-[#fff1f5] text-[#c85e84]" : "text-[#24183f]"
+                      className={`absolute top-3 right-3 z-10 grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-white/85 bg-[#fff9f7]/75 shadow-[0_6px_16px_rgba(72,48,98,0.1)] backdrop-blur-md transition hover:scale-105 hover:bg-[#fff9f7] ${liked ? "bg-[#fff1f5] text-[#c85e84]" : "text-[#24183f]"
                         }`}
                     >
                       <Heart
@@ -3307,7 +3294,7 @@ export default function App() {
                             type="button"
                             aria-label={`Decrease ${item.name} quantity`}
                             onClick={() => updateQuantity(item.cartKey, -1)}
-                            className="grid h-6 w-6 cursor-pointer place-items-center bg-white"
+                            className="grid h-6 w-6 cursor-pointer place-items-center bg-[#fff9f7]"
                           >
                             <Minus size={13} />
                           </button>
@@ -3316,7 +3303,7 @@ export default function App() {
                             type="button"
                             aria-label={`Increase ${item.name} quantity`}
                             onClick={() => updateQuantity(item.cartKey, 1)}
-                            className="grid h-6 w-6 cursor-pointer place-items-center bg-white"
+                            className="grid h-6 w-6 cursor-pointer place-items-center bg-[#fff9f7]"
                           >
                             <Plus size={13} />
                           </button>

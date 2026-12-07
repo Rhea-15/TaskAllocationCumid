@@ -1,21 +1,46 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
 build/
-.cache/
+coverage/
+
+# Environment variables
 .env*
+!.env.example
+*.local
+
+# Vite cache
 .vite/
-vite.config.*.timestamp-*
+
+# General cache
+.cache/
+.tmp-*
+
+# TypeScript
 *.tsbuildinfo
-*-debug.log*
+
+# Logs
 logs/
 *.log
-.claude-replay.*
-.tmp-*
+*-debug.log*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE and editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Figma Make generated context
 /.figma/design-context/
 
-# Platform-managed agentplat state, not project source. In the
-# client-initiated single-repo workspace layout (make's `Path: "."` spec) the
-# repo root IS the workspace root, so these land inside this repo rather than
-# beside it.
+# Platform-managed agent state
 /.plugins/
 /.opencode-skills/
+
+# Vite temporary config files
+vite.config.*.timestamp-*
